@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>동물 분류하기</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* 드래그 중인 요소를 위한 추가 스타일 */
+    .dragging {
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-800 p-4 md:p-8 font-sans flex flex-col items-center">
+  
+  <div class="max-w-4xl w-full bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-200">
+    
+    <!-- 헤더 영역 -->
+    <div class="bg-[#eaf3fa] p-6 border-b-4 border-blue-400 flex items-center gap-4">
+      <div class="bg-blue-500 text-white w-10 h-10 rounded-full flex items-center justify-center text-xl font-bold shrink-0">
+        2
+      </div>
+      <h1 class="text-2xl font-bold text-gray-800 tracking-tight">
+        주어진 기준에 따라 동물을 분류해 봅시다.
+      </h1>
+    </div>
+
+    <div class="p-6 flex flex-col gap-8">
+      
+      <!-- 분류 기준 배지 -->
+      <div class="flex justify-center">
+        <div class="bg-[#d4edda] text-[#155724] px-6 py-2 rounded-full border-2 border-[#c3e6cb] font-bold text-lg flex items-center gap-3 shadow-sm">
+          <span class="bg-[#155724] text-white px-3 py-1 rounded-full text-sm">분류 기준</span>
+          다리의 수
+        </div>
+      </div>
+
+      <!-- 동물들이 모여있는 대기열 (source zone) -->
+      <div id="zone-source" class="drop-zone bg-gray-100 min-h-[120px] rounded-2xl p-4 border-2 border-dashed border-gray-300 flex flex-wrap gap-3 justify-center items-center transition-colors cursor-pointer">
+        <!-- 자바스크립트로 동물들이 렌더링될 위치 -->
+      </div>
+
+      <!-- 모바일 사용자 안내 메시지 -->
+      <div class="text-center text-sm text-gray-500 animate-pulse">
+        💡 드래그하거나, 동물을 누른 뒤 원하는 칸을 눌러 이동시키세요.
+      </div>
+
+      <!-- 분류 칸 영역 (Drop Zones) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        
+        <!-- 다리 0개 칸 -->
+        <div class="drop-zone-container rounded-2xl border-2 overflow-hidden flex flex-col transition-colors cursor-pointer" data-zone="zone-0">
+          <div class="bg-[#dbe7c9] p-3 text-center font-bold text-gray-700 border-b border-gray-300 pointer-events-none">
+            다리 0개
+          </div>
+          <div id="zone-0" class="drop-zone bg-[#f4f7f0] p-4 flex-1 min-h-[150px] flex flex-wrap gap-2 content-start"></div>
+        </div>
+
+        <!-- 다리 2개 칸 -->
+        <div class="drop-zone-container rounded-2xl border-2 overflow-hidden flex flex-col transition-colors cursor-pointer" data-zone="zone-2">
+          <div class="bg-[#dbe7c9] p-3 text-center font-bold text-gray-700 border-b border-gray-300 pointer-events-none">
+            다리 2개
+          </div>
+          <div id="zone-2" class="drop-zone bg-[#f4f7f0] p-4 flex-1 min-h-[150px] flex flex-wrap gap-2 content-start"></div>
+        </div>
+
+        <!-- 다리 4개 칸 -->
+        <div class="drop-zone-container rounded-2xl border-2 overflow-hidden flex flex-col transition-colors cursor-pointer" data-zone="zone-4">
+          <div class="bg-[#dbe7c9] p-3 text-center font-bold text-gray-700 border-b border-gray-300 pointer-events-none">
+            다리 4개
+          </div>
+          <div id="zone-4" class="drop-zone bg-[#f4f7f0] p-4 flex-1 min-h-[150px] flex flex-wrap gap-2 content-start"></div>
+        </div>
+
+      </div>
+
+      <!-- 하단 버튼 제어 영역 -->
+      <div class="flex justify-center gap-4 mt-4">
+        <button id="btn-reset" class="px-6 py-2 rounded-xl font-bold bg-gray-200 text-gray-700 hover:bg-gray-300 active:bg-gray-400 transition">
+          다시 하기
+        </button>
+        <button id="btn-check" class="px-6 py-2 rounded-xl font-bold bg-blue-500 text-white hover:bg-blue-600 active:bg-blue-700 transition shadow-md">
+          정답 확인
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // 1. 초기 데이터 및 상태 설정
+    const initialAnimals = [
+      { id: 'ㄱ', emoji: '🕊️', name: '제비', label: 'ㄱ' },
+      { id: 'ㄴ', emoji: '🦓', name: '얼룩말', label: 'ㄴ' },
+      { id: 'ㄷ', emoji: '🦌', name: '사슴', label: 'ㄷ' },
+      { id: 'ㄹ', emoji: '🪱', name: '지렁이', label: 'ㄹ' },
+      { id: 'ㅁ', emoji: '🐬', name: '돌고래', label: 'ㅁ' },
+      { id: 'ㅂ', emoji: '🦅', name: '독수리', label: 'ㅂ' },
+      { id: 'ㅅ', emoji: '🦁', name: '사자', label: 'ㅅ' },
+      { id: 'ㅇ', emoji: '🦏', name: '코뿔소', label: 'ㅇ' },
+      { id: 'ㅈ', emoji: '🐦', name: '참새', label: 'ㅈ' },
+      { id: 'ㅊ', emoji: '🐟', name: '금붕어', label: 'ㅊ' },
+      { id: 'ㅋ', emoji: '🦉', name: '부엉이', label: 'ㅋ' },
+    ];
+
+    const correctAnswers = {
+      'ㄱ': 'zone-2', 'ㄴ': 'zone-4', 'ㄷ': 'zone-4', 'ㄹ': 'zone-0',
+      'ㅁ': 'zone-0', 'ㅂ': 'zone-2', 'ㅅ': 'zone-4', 'ㅇ': 'zone-4',
+      'ㅈ': 'zone-2', 'ㅊ': 'zone-0', 'ㅋ': 'zone-2',
+    };
+
+    let animals = [];
+    let selectedAnimalId = null;
+    let isChecked = false;
+
+    // 2. 초기화 로직
+    function init() {
+      // 깊은 복사로 상태 초기화
+      animals = JSON.parse(JSON.stringify(initialAnimals)).map(a => ({ ...a, currentZone: 'source' }));
+      selectedAnimalId = null;
+      isChecked = false;
+      render();
+    }
+
+    // 3. 렌더링 함수 (DOM 업데이트)
+    function render() {
+      // 구역(Zone) 초기화
+      const zones = {
+        'source': document.getElementById('zone-source'),
+        'zone-0': document.getElementById('zone-0'),
+        'zone-2': document.getElementById('zone-2'),
+        'zone-4': document.getElementById('zone-4')
+      };
+
+      // 모든 구역 비우기
+      Object.values(zones).forEach(zone => zone.innerHTML = '');
+
+      // 컨테이너 테두리 하이라이트 효과 관리
+      document.querySelectorAll('.drop-zone-container').forEach(container => {
+        if (selectedAnimalId) {
+          container.classList.add('ring-2', 'ring-blue-300', 'ring-offset-2');
+        } else {
+          container.classList.remove('ring-2', 'ring-blue-300', 'ring-offset-2');
+        }
+      });
+
+      // 대기열에 남은 동물이 없는 경우 메시지 표시
+      const sourceAnimals = animals.filter(a => a.currentZone === 'source');
+      if (sourceAnimals.length === 0) {
+        zones['source'].innerHTML = '<span class="text-gray-400 font-medium">모든 동물을 분류했습니다!</span>';
+      }
+
+      // 동물 요소 생성 및 배치
+      animals.forEach(animal => {
+        const el = document.createElement('div');
+        el.draggable = true;
+        el.id = `animal-${animal.id}`;
+        
+        // 기본 클래스 설정
+        let classNames = 'flex flex-col items-center justify-center p-2 rounded-xl border-2 shadow-sm cursor-pointer transition-all touch-manipulation hover:scale-105 active:scale-95 bg-white';
+        
+        // 상태별 스타일 적용 (선택됨, 채점결과)
+        if (isChecked && animal.currentZone !== 'source') {
+          const isCorrect = correctAnswers[animal.id] === animal.currentZone;
+          if (isCorrect) {
+            classNames += ' border-green-500 bg-green-50';
+          } else {
+            classNames += ' border-red-500 bg-red-50';
+          }
+        } else if (selectedAnimalId === animal.id) {
+          classNames += ' border-blue-500 bg-blue-50 ring-2 ring-blue-300';
+        } else {
+          classNames += ' border-gray-200';
+        }
+
+        el.className = classNames;
+        el.style.width = '60px';
+        el.style.height = '80px';
+        el.style.userSelect = 'none';
+
+        // 내부 HTML 삽입
+        el.innerHTML = `
+          <span class="text-3xl pointer-events-none">${animal.emoji}</span>
+          <div class="mt-1 flex items-center justify-center w-6 h-6 rounded-full border border-gray-400 bg-white text-xs font-bold text-gray-700 pointer-events-none">
+            ${animal.label}
+          </div>
+        `;
+
+        // 동물 이벤트 리스너 추가 (클릭/터치 및 드래그)
+        el.addEventListener('click', (e) => {
+          e.stopPropagation(); // 부모(Zone)의 클릭 이벤트 방지
+          handleAnimalClick(animal.id);
+        });
+
+        el.addEventListener('dragstart', (e) => {
+          e.dataTransfer.setData('text/plain', animal.id);
+          el.classList.add('opacity-50');
+        });
+
+        el.addEventListener('dragend', (e) => {
+          el.classList.remove('opacity-50');
+        });
+
+        // 해당 구역에 요소 추가
+        zones[animal.currentZone].appendChild(el);
+      });
+    }
+
+    // 4. 동작 핸들러 로직
+    function handleAnimalClick(id) {
+      if (selectedAnimalId === id) {
+        selectedAnimalId = null; // 선택 해제
+      } else {
+        selectedAnimalId = id; // 선택
+      }
+      render();
+    }
+
+    function moveAnimal(animalId, targetZoneId) {
+      const animal = animals.find(a => a.id === animalId);
+      if (animal && animal.currentZone !== targetZoneId) {
+        animal.currentZone = targetZoneId;
+        isChecked = false; // 이동 시 채점 결과 초기화
+        render();
+      }
+    }
+
+    function handleZoneClick(zoneId) {
+      if (selectedAnimalId) {
+        moveAnimal(selectedAnimalId, zoneId);
+        selectedAnimalId = null;
+        render();
+      }
+    }
+
+    // 5. 드롭존(Drop Zones) 전역 이벤트 리스너 설정
+    function setupDropZones() {
+      // Source Zone
+      const sourceZone = document.getElementById('zone-source');
+      sourceZone.addEventListener('dragover', e => e.preventDefault());
+      sourceZone.addEventListener('drop', e => {
+        e.preventDefault();
+        const id = e.dataTransfer.getData('text/plain');
+        moveAnimal(id, 'source');
+      });
+      sourceZone.addEventListener('click', () => handleZoneClick('source'));
+
+      // 0, 2, 4 Legs Zones
+      document.querySelectorAll('.drop-zone-container').forEach(container => {
+        const zoneId = container.getAttribute('data-zone');
+        
+        container.addEventListener('dragover', e => e.preventDefault());
+        container.addEventListener('drop', e => {
+          e.preventDefault();
+          const id = e.dataTransfer.getData('text/plain');
+          moveAnimal(id, zoneId);
+        });
+        container.addEventListener('click', () => handleZoneClick(zoneId));
+      });
+    }
+
+    // 6. 버튼 이벤트 설정
+    document.getElementById('btn-reset').addEventListener('click', init);
+    document.getElementById('btn-check').addEventListener('click', () => {
+      isChecked = true;
+      selectedAnimalId = null;
+      render();
+    });
+
+    // 7. 앱 시작
+    setupDropZones();
+    init();
+
+  </script>
+</body>
+</html>
