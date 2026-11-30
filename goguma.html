@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>고구마 삶기 순서 맞추기</title>
+<style>
+  :root { --main:#3c73a2; --pink:#f094cc; --bg:#fffdf4; --line:#e3dcc8; --text:#493d12; --ok:#2e8b57; --no:#d0453a; --potato:#9b4f73; --flesh:#f5c84c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width:1080px; margin:0 auto; padding:20px; display:grid; grid-template-columns:1fr 420px; gap:24px; }
+  h1 { grid-column:1/-1; margin:0; font-size:24px; color:var(--main); }
+  h2 { font-size:16px; margin:16px 0 8px; }
+  p { margin:6px 0; word-break:keep-all; }
+  .muted { color:#8a7f5c; font-size:14px; }
+  ol.slots { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
+  .slot { display:flex; gap:8px; align-items:stretch; border-radius:12px; }
+  .slot.now { outline:3px solid var(--pink); }
+  .no { width:32px; display:flex; align-items:center; justify-content:center; font-weight:800; color:var(--main); font-size:20px; }
+  .drop { flex:1; min-height:52px; border:2px dashed var(--line); border-radius:12px; background:#fff; color:#a99f80; font:inherit; font-size:14px; cursor:pointer; }
+  .slot.over .drop, .slot.over .card { border-color:var(--main); background:#e8f1fa; }
+  .pool { display:flex; flex-wrap:wrap; gap:8px; min-height:52px; }
+  .card { min-height:48px; padding:10px 16px; border:2px solid #d9a86c; border-radius:24px; background:#fff; color:var(--text); font:inherit; font-weight:700; font-size:15px; text-align:left; word-break:keep-all; cursor:grab; touch-action:none; user-select:none; }
+  .slot .card { flex:1; border-color:var(--main); }
+  .card.picked { outline:3px solid var(--pink); }
+  .card.right { border-color:var(--ok); background:#eaf6ef; }
+  .card.wrong { border-color:var(--no); background:#fdeeed; }
+  .ghost { position:fixed; top:0; left:0; z-index:9; pointer-events:none; opacity:.9; box-shadow:0 6px 16px #0003; }
+  .btns { display:flex; gap:8px; justify-content:flex-end; margin-top:12px; flex-wrap:wrap; }
+  button.btn { min-height:44px; padding:0 18px; border:0; border-radius:22px; font:inherit; font-weight:700; cursor:pointer; background:#ece6d4; color:var(--text); }
+  button.btn.primary { background:var(--main); color:#fff; }
+  button.btn:disabled { opacity:.4; cursor:default; }
+  .result { margin-top:12px; padding:12px 14px; border-radius:12px; font-weight:700; word-break:keep-all; }
+  .result.ok { background:#eaf6ef; color:var(--ok); } .result.no { background:#fdeeed; color:var(--no); }
+  .result small { display:block; margin-top:6px; font-weight:400; color:var(--text); }
+  .kitchen { background:#fff; border:2px solid var(--line); border-radius:16px; overflow:hidden; }
+  .say { margin:10px; padding:10px 12px; border-radius:12px; background:#e8f1fa; font-weight:700; font-size:15px; min-height:44px; }
+  svg { display:block; width:100%; height:auto; }
+  .log { margin:10px 0 0; padding-left:20px; font-size:14px; }
+  .log li { margin:3px 0; } .log .bad { color:var(--no); } .log .good { color:var(--ok); font-weight:800; list-style:none; margin-left:-20px; }
+  #potato { transition:transform .7s ease-in-out; } #flesh, #pot, #water, #fire, #steam, #puddle { transition:opacity .4s; }
+  #potBody { transition:transform .6s; transform-origin:200px 160px; } #potBody.flip { transform:rotate(180deg) translateY(-30px); }
+  #fire.on { animation:fl .35s infinite alternate; transform-origin:200px 182px; }
+  #steam.on path { animation:st 1.2s infinite; }
+  @keyframes fl { to { transform:scaleY(1.15); } }
+  @keyframes st { 0%{transform:translateY(6px);opacity:.2} 50%{opacity:.9} 100%{transform:translateY(-8px);opacity:0} }
+  @media (max-width:820px) { main { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>고구마를 삶는 조리 로봇 알고리즘</h1>
+  <section>
+    <p><b>조리 로봇이 고구마를 삶을 수 있도록 필요한 카드만 골라 순서대로 놓아 봅시다.</b></p>
+    <p class="muted">필요 없는 카드도 섞여 있어요. 카드를 빈칸에 끌어 놓거나, 누르면 빈칸에 차례로 들어가요.</p>
+    <h2>조리 로봇 알고리즘</h2>
+    <ol class="slots" id="slots"></ol>
+    <h2>카드</h2>
+    <div class="pool" id="pool"></div>
+    <div class="btns">
+      <button class="btn" id="reset">다시 하기</button>
+      <button class="btn primary" id="check" disabled>정답 확인</button>
+    </div>
+    <div id="result"></div>
+  </section>
+  <aside>
+    <div class="kitchen">
+      <div class="say" id="say" aria-live="polite">카드를 다 놓고 [로봇 실행]을 눌러 보세요.</div>
+      <svg viewBox="0 40 400 200" role="img" aria-label="조리 로봇의 주방">
+        <rect x="0" y="40" width="400" height="160" fill="#fffdf4"/>
+        <rect x="0" y="196" width="400" height="44" fill="#efe8d6"/>
+        <!-- 로봇 -->
+        <g transform="translate(18 64)">
+          <path d="M14 12 q-6 -14 8 -12 q6 -10 16 0 q14 -2 8 12 z" fill="#fff" stroke="#493d12" stroke-width="2"/>
+          <rect x="10" y="14" width="40" height="30" rx="10" fill="#fff" stroke="#493d12" stroke-width="2"/>
+          <rect x="16" y="20" width="28" height="18" rx="6" fill="#3c73a2"/>
+          <circle cx="25" cy="29" r="3" fill="#fff"/><circle cx="35" cy="29" r="3" fill="#fff"/>
+          <rect x="16" y="46" width="28" height="24" rx="6" fill="#fff" stroke="#493d12" stroke-width="2"/>
+        </g>
+        <!-- 바구니 · 가스레인지 · 쓰레기통 · 화분 -->
+        <path d="M70 168 h70 l-8 28 h-54 z" fill="#d9a86c" stroke="#493d12" stroke-width="2"/>
+        <rect x="150" y="186" width="110" height="12" rx="3" fill="#8a7f5c"/>
+        <g id="fire" opacity="0" fill="#f28c28"><path d="M184 184 q6 -16 10 -2 q4 -12 8 2 z"/><path d="M198 184 q6 -18 10 -2 q4 -10 6 2 z"/><path d="M210 184 q5 -14 9 -1 q3 -9 5 1 z"/></g>
+        <g id="pot" opacity="0"><g id="potBody">
+          <rect x="155" y="128" width="90" height="54" rx="10" fill="#5b8fc7" stroke="#493d12" stroke-width="2"/>
+          <rect x="141" y="136" width="16" height="8" rx="4" fill="#5b8fc7"/><rect x="243" y="136" width="16" height="8" rx="4" fill="#5b8fc7"/>
+          <rect id="water" x="160" y="134" width="80" height="16" rx="6" fill="#7cc3e8"/>
+        </g></g>
+        <g id="steam" opacity="0" fill="none" stroke="#b8b09a" stroke-width="4" stroke-linecap="round"><path d="M182 118 q-8 -10 0 -20 q8 -10 0 -20"/><path d="M200 114 q-8 -10 0 -20 q8 -10 0 -20"/><path d="M218 118 q-8 -10 0 -20 q8 -10 0 -20"/></g>
+        <rect id="puddle" x="140" y="200" width="130" height="8" rx="4" fill="#7cc3e8" opacity="0"/>
+        <path d="M290 150 h40 l-4 46 h-32 z" fill="#b8b09a" stroke="#493d12" stroke-width="2"/><rect x="286" y="142" width="48" height="8" rx="3" fill="#8a7f5c"/>
+        <path d="M348 170 h40 l-5 26 h-30 z" fill="#d9a86c" stroke="#493d12" stroke-width="2"/><rect x="350" y="166" width="36" height="8" rx="3" fill="#8a5a3c"/>
+        <g id="potato" style="transform:translate(105px,166px)">
+          <ellipse rx="20" ry="11" transform="rotate(-12)" fill="#9b4f73" stroke="#493d12" stroke-width="2"/>
+          <ellipse id="flesh" cx="6" cy="-2" rx="8" ry="6" fill="#f5c84c" opacity="0"/>
+        </g>
+      </svg>
+    </div>
+    <div class="btns">
+      <button class="btn primary" id="run" disabled>로봇 실행</button>
+    </div>
+    <ol class="log" id="log"></ol>
+  </aside>
+</main>
+<script>
+const CARDS = [
+  { id:'a', text:'물이 담긴 냄비를 준비한다.', act:'pot' },
+  { id:'b', text:'씻은 고구마를 냄비에 넣는다.', act:'add' },
+  { id:'c', text:'고구마가 다 익을 때까지 냄비를 가열한다.', act:'heat' },
+  { id:'d', text:'불을 끈다.', act:'off' },
+  { id:'e', text:'냄비를 뒤집어 놓는다.', act:'flip' },
+  { id:'f', text:'고구마를 버린다.', act:'trash' },
+  { id:'g', text:'고구마를 흙에 심는다.', act:'plant' },
+];
+const ANSWER = ['a','b','c','d'];
+const EXPLAIN = "현재 상태(익히지 않은 고구마)에서 목표 상태(다 익은 삶은 고구마)로 가는 데 필요한 일만 순서대로 놓아요. '다 익을 때까지 가열한다'는 조건을 만족할 때까지 되풀이하는 반복 구조예요.";
+const L = ['㉠','㉡','㉢','㉣'];
+const $ = id => document.getElementById(id);
+const byId = Object.fromEntries(CARDS.map(c => [c.id, c]));
+const order = CARDS.map(c => c.id).sort(() => Math.random() - .5);
+let slots = [null,null,null,null], picked = null, running = false, checked = false, token = 0;
+
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+function render() {
+  $('slots').replaceChildren(...slots.map((id, i) => {
+    const li = el('li', 'slot'); li.dataset.slot = i;
+    li.append(el('span', 'no', L[i]));
+    if (id) {
+      const b = cardBtn(id, i);
+      if (checked) b.classList.add(id === ANSWER[i] ? 'right' : 'wrong');
+      li.append(b);
+    } else {
+      const z = el('button', 'drop', '카드를 여기로 끌어 놓으세요');
+      z.onclick = () => { if (picked && !running) place(picked, i); };
+      li.append(z);
+    }
+    return li;
+  }));
+  const used = new Set(slots);
+  const left = order.filter(id => !used.has(id)).map(id => cardBtn(id, null));
+  $('pool').replaceChildren(...(left.length ? left : [el('p', 'muted', '카드를 모두 놓았어요.')]));
+  const full = slots.every(Boolean);
+  $('run').disabled = running || !full;
+  $('check').disabled = running || !full;
+}
+
+function cardBtn(id, inSlot) {
+  const b = el('button', 'card' + (picked === id ? ' picked' : ''), byId[id].text);
+  b.onpointerdown = e => drag(e, b, id, inSlot);
+  b.onclick = e => { if (e.detail === 0) tap(id, inSlot); }; // 키보드
+  return b;
+}
+
+function tap(id, inSlot) {
+  if (running) return;
+  if (inSlot != null) {
+    if (picked && picked !== id) return place(picked, inSlot);
+    slots[inSlot] = null; return changed();
+  }
+  picked = picked === id ? null : id;
+  if (picked) { const empty = slots.indexOf(null); if (empty >= 0) return place(picked, empty); }
+  render();
+}
+
+function place(id, i) {
+  const from = slots.indexOf(id);
+  if (from >= 0) slots[from] = slots[i];
+  slots[i] = id; picked = null; changed();
+}
+function changed() { checked = false; $('result').replaceChildren(); render(); }
+
+function drag(e, src, id, inSlot) {
+  if (running || e.button > 0) return;
+  const sx = e.clientX, sy = e.clientY; let ghost = null, over = null;
+  src.setPointerCapture(e.pointerId);
+  const slotAt = (x, y) => document.elementFromPoint(x, y)?.closest('.slot');
+  src.onpointermove = ev => {
+    if (!ghost && Math.hypot(ev.clientX - sx, ev.clientY - sy) < 6) return;
+    if (!ghost) { ghost = src.cloneNode(true); ghost.classList.add('ghost'); ghost.style.width = src.offsetWidth + 'px'; document.body.append(ghost); src.style.opacity = .3; }
+    ghost.style.transform = `translate(${ev.clientX - 20}px,${ev.clientY - 20}px)`;
+    const t = slotAt(ev.clientX, ev.clientY);
+    if (t !== over) { over?.classList.remove('over'); t?.classList.add('over'); over = t; }
+  };
+  src.onpointerup = src.onpointercancel = ev => {
+    src.onpointermove = src.onpointerup = src.onpointercancel = null;
+    over?.classList.remove('over');
+    if (!ghost) { if (ev.type === 'pointerup') tap(id, inSlot); return; }
+    ghost.remove(); src.style.opacity = '';
+    const t = slotAt(ev.clientX, ev.clientY);
+    if (t) place(id, +t.dataset.slot);
+    else if (inSlot != null && $('pool').contains(document.elementFromPoint(ev.clientX, ev.clientY))) { slots[inSlot] = null; changed(); }
+  };
+}
+
+/* ── 로봇 주방 ── */
+const POS = { basket:[105,166], pot:[200,150], floor:[205,224], trash:[310,146], soil:[368,166] };
+let s;
+function resetScene() { s = { pot:false, water:false, flip:false, fire:false, at:'basket', cooked:false }; $('log').replaceChildren(); paint(); }
+function paint() {
+  const op = (id, on) => $(id).setAttribute('opacity', on ? 1 : 0);
+  op('pot', s.pot); op('water', s.water); op('fire', s.fire); op('puddle', s.flip); op('flesh', s.cooked);
+  const boil = s.fire && s.pot && s.water; op('steam', boil);
+  $('steam').classList.toggle('on', boil); $('fire').classList.toggle('on', s.fire);
+  $('potBody').classList.toggle('flip', s.flip);
+  const [x, y] = POS[s.at];
+  $('potato').style.transform = `translate(${x}px,${y}px)` + (s.at === 'pot' ? ' scale(.85)' : '');
+}
+function act(a) {
+  switch (a) {
+    case 'pot': if (s.pot && !s.flip) return ['냄비가 이미 있어요.'];
+      Object.assign(s, { pot:true, water:true, flip:false }); return ['물이 담긴 냄비를 올렸어요.'];
+    case 'add': if (s.at !== 'basket') return ['넣을 고구마가 없어요.', 1];
+      if (!s.pot || s.flip) { s.at = 'floor'; return ['냄비가 없어서 고구마가 바닥에 떨어졌어요!', 1]; }
+      s.at = 'pot'; return ['고구마를 냄비에 넣었어요.'];
+    case 'heat': s.fire = true;
+      if (!s.pot || s.flip) return ['냄비 없이 불만 켰어요. 위험해요!', 1];
+      if (s.at === 'pot') { s.cooked = true; return ['보글보글… 고구마가 다 익을 때까지 가열했어요.', 0, 1]; }
+      return ['고구마가 없어서 물만 끓고 있어요.', 1, 1];
+    case 'off': if (!s.fire) return ['켜진 불이 없어요.']; s.fire = false; return ['불을 껐어요.'];
+    case 'flip': if (!s.pot) return ['뒤집을 냄비가 없어요.', 1];
+      Object.assign(s, { flip:true, water:false }); if (s.at === 'pot') s.at = 'floor'; return ['냄비를 뒤집어 물이 쏟아졌어요!', 1];
+    case 'trash': s.at = 'trash'; s.cooked = false; return ['고구마를 쓰레기통에 버렸어요!', 1];
+    case 'plant': s.at = 'soil'; s.cooked = false; return ['고구마를 흙에 심었어요. 먹을 수 없어요!', 1];
+  }
+}
+const wait = ms => new Promise(r => setTimeout(r, ms));
+async function run() {
+  const my = ++token; running = true; resetScene(); render();
+  const items = $('slots').children;
+  for (let i = 0; i < 4; i++) {
+    if (my !== token) return;
+    [...items].forEach((li, k) => li.classList.toggle('now', k === i));
+    const [msg, bad, boil] = act(byId[slots[i]].act); paint();
+    $('say').textContent = msg;
+    const li = el('li', bad ? 'bad' : ''); li.textContent = `${L[i]} ${byId[slots[i]].text} → ${msg}`; $('log').append(li);
+    await wait(boil ? 1800 : 1100);
+  }
+  if (my !== token) return;
+  [...items].forEach(li => li.classList.remove('now'));
+  const ok = s.cooked && s.at === 'pot' && !s.fire;
+  const end = ok ? '따끈따끈 삶은 고구마 완성!' : s.cooked && s.fire ? '고구마는 익었지만 불이 켜져 있어요. 위험해요!' : '아직 삶은 고구마가 완성되지 않았어요.';
+  $('say').textContent = end;
+  $('log').append(el('li', ok ? 'good' : 'bad', end));
+  running = false; render();
+}
+
+$('run').onclick = run;
+$('check').onclick = () => {
+  checked = true; render();
+  const ok = slots.every((id, i) => id === ANSWER[i]);
+  const box = el('div', 'result ' + (ok ? 'ok' : 'no'), ok ? '정답이에요! 🍠' : '아쉬워요. 빨간 카드를 다시 살펴보고, 로봇을 실행해 어디서 문제가 생기는지 찾아보세요.');
+  if (ok) box.append(el('small', '', EXPLAIN));
+  $('result').replaceChildren(box);
+};
+$('reset').onclick = () => { token++; running = false; slots = [null,null,null,null]; picked = null; $('say').textContent = '카드를 다 놓고 [로봇 실행]을 눌러 보세요.'; resetScene(); changed(); };
+
+resetScene(); render();
+</script>
+</body>
+</html>
