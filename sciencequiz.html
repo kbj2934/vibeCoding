@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>초등 4학년 과학 탐험대 - 천재교과서 단원별 문제풀이</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Jua (귀엽고 둥근 제목용) & Noto Sans KR (가독성 좋은 본문용) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome 아이콘 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'jua': ['"Jua"', 'sans-serif'],
+                        'sans': ['"Noto Sans KR"', 'sans-serif'],
+                    },
+                    colors: {
+                        'lab-bg': '#F0F7FF',
+                        'lab-primary': '#3B82F6',
+                        'lab-secondary': '#10B981',
+                        'lab-accent': '#F59E0B',
+                        'lab-purple': '#8B5CF6',
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce 2.5s infinite',
+                        'pop': 'pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+                        'shake': 'shake 0.4s ease-in-out',
+                    },
+                    keyframes: {
+                        pop: {
+                            '0%': { transform: 'scale(0.8)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' },
+                        },
+                        shake: {
+                            '0%, 100%': { transform: 'translateX(0)' },
+                            '25%': { transform: 'translateX(-6px)' },
+                            '75%': { transform: 'translateX(6px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F0F7FF;
+            background-image: radial-gradient(#CBD5E1 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+            font-family: 'Noto Sans KR', sans-serif;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .font-jua {
+            font-family: 'Jua', sans-serif;
+        }
+        /* 3D 입체감 버튼 효과 */
+        .btn-3d {
+            transition: all 0.1s ease;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.15);
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.15);
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.1), 0 8px 10px -6px rgba(59, 130, 246, 0.1);
+        }
+        /* 커스텀 스크롤바 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+    <!-- 상단 헤더 영역 -->
+    <header class="bg-white/90 backdrop-blur-md border-b-2 border-blue-100 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+            <button onclick="goHome()" class="flex items-center gap-2.5 group focus:outline-none">
+                <div class="w-10 h-10 bg-gradient-to-tr from-blue-500 to-cyan-400 rounded-2xl flex items-center justify-center text-white text-xl shadow-md group-hover:rotate-12 transition-transform">
+                    <i class="fa-solid fa-flask"></i>
+                </div>
+                <div class="text-left">
+                    <h1 class="font-jua text-xl sm:text-2xl text-blue-600 leading-none">4학년 과학 탐험대</h1>
+                    <p class="text-[11px] sm:text-xs text-slate-500 font-medium">천재교과서 (2022 개정 교육과정)</p>
+                </div>
+            </button>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- 학생 이름 배지 (입력 시 표시) -->
+                <div id="studentBadge" class="hidden sm:flex items-center gap-1.5 bg-blue-50 text-blue-700 px-3 py-1.5 rounded-full text-sm font-bold border border-blue-200">
+                    <i class="fa-solid fa-user-astronaut text-blue-500"></i>
+                    <span id="displayStudentName">꼬마 과학자</span>
+                </div>
+
+                <!-- 효과음 토글 버튼 -->
+                <button id="soundToggleBtn" onclick="toggleSound()" title="효과음 켜기/끄기"
+                    class="w-10 h-10 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-600 border border-amber-200 flex items-center justify-center transition-colors focus:outline-none">
+                    <i id="soundIcon" class="fa-solid fa-volume-high text-lg"></i>
+                </button>
+
+                <!-- 홈으로 버튼 (퀴즈 중일 때 유용) -->
+                <button id="homeBtn" onclick="goHome()" title="단원 선택으로 돌아가기"
+                    class="hidden px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-sm font-bold flex items-center gap-1.5 transition-colors">
+                    <i class="fa-solid fa-house"></i>
+                    <span class="hidden sm:inline">단원목록</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 콘텐츠 컨테이너 -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ==================== 1. 홈 / 단원 선택 화면 ==================== -->
+        <section id="homeView" class="space-y-6 animate-pop">
+            <!-- 환영 배너 & 이름 입력 -->
+            <div class="bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 rounded-3xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
+                <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div class="space-y-2">
+                        <span class="inline-block bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full text-xs sm:text-sm font-bold">
+                            🔬 즐거운 과학 실험실
+                        </span>
+                        <h2 class="font-jua text-2xl sm:text-4xl leading-tight">
+                            오늘도 신나는 과학 탐험을<br class="sm:hidden"> 떠나볼까요?
+                        </h2>
+                        <p class="text-blue-100 text-sm sm:text-base">
+                            단원을 선택하고 문제를 풀며 나만의 과학 실력을 키워보세요!
+                        </p>
+                    </div>
+
+                    <!-- 학생 이름 입력 카드 -->
+                    <div class="bg-white/95 text-slate-800 p-4 rounded-2xl shadow-md w-full md:w-72 shrink-0">
+                        <label for="studentNameInput" class="block text-xs font-bold text-slate-500 mb-1.5">
+                            <i class="fa-solid fa-id-badge text-blue-500 mr-1"></i>탐험대원 이름 (선택사항)
+                        </label>
+                        <div class="flex gap-2">
+                            <input type="text" id="studentNameInput" maxlength="10" placeholder="예: 김과학"
+                                class="w-full px-3 py-2 bg-slate-100 border border-slate-200 rounded-xl text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-400">
+                            <button onclick="saveStudentName()"
+                                class="px-3 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-xl text-sm font-bold shrink-0 transition-colors">
+                                확인
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- 장식용 배경 아이콘 -->
+                <i class="fa-solid fa-atom text-white/10 text-9xl absolute -right-6 -bottom-8 pointer-events-none"></i>
+            </div>
+
+            <!-- 필터 및 종합 퀴즈 버튼 영역 -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <!-- 학기 탭 필터 -->
+                <div class="flex bg-slate-100 p-1 rounded-xl w-full sm:w-auto">
+                    <button onclick="filterSemester('all')" id="tab-all"
+                        class="semester-tab flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-bold bg-white text-blue-600 shadow-sm transition-all">
+                        전체 학기
+                    </button>
+                    <button onclick="filterSemester(1)" id="tab-1"
+                        class="semester-tab flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-slate-900 transition-all">
+                        1학기
+                    </button>
+                    <button onclick="filterSemester(2)" id="tab-2"
+                        class="semester-tab flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-slate-900 transition-all">
+                        2학기
+                    </button>
+                </div>
+
+                <!-- 전체 단원 종합 도전 버튼 -->
+                <button onclick="startAllQuiz()"
+                    class="btn-3d w-full sm:w-auto px-5 py-2.5 bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-white rounded-xl font-jua text-lg flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-trophy"></i>
+                    <span>전 단원 종합 퀴즈 도전 (10문제)</span>
+                </button>
+            </div>
+
+            <!-- 단원 카드 그리드 -->
+            <div id="unitGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                <!-- 자바스크립트로 단원 카드 동적 생성 -->
+            </div>
+        </section>
+
+        <!-- ==================== 2. 퀴즈 진행 화면 ==================== -->
+        <section id="quizView" class="hidden space-y-5">
+            <!-- 상단 상태 바: 단원명, 진행률, 점수 & 콤보 -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-blue-100 card-shadow space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <span id="quizSemesterBadge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-100 text-blue-700">
+                            4-1
+                        </span>
+                        <h2 id="quizUnitTitle" class="font-jua text-lg sm:text-xl text-slate-800">
+                            1. 자석의 이용
+                        </h2>
+                    </div>
+
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <!-- 연속 정답(콤보) 배지 -->
+                        <div id="comboBadge" class="hidden items-center gap-1 bg-orange-100 text-orange-600 px-3 py-1 rounded-full text-xs sm:text-sm font-black animate-bounce">
+                            <i class="fa-solid fa-fire"></i>
+                            <span id="comboCount">2</span>연속 정답!
+                        </div>
+                        <!-- 현재 점수 -->
+                        <div class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5">
+                            <i class="fa-solid fa-star text-amber-400"></i>
+                            <span>점수: <strong id="currentScore">0</strong>점</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 진행률 바 -->
+                <div class="space-y-1">
+                    <div class="flex justify-between text-xs font-bold text-slate-500">
+                        <span>진행률</span>
+                        <span id="progressText">1 / 6 문제</span>
+                    </div>
+                    <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200">
+                        <div id="progressBar" class="h-full bg-gradient-to-r from-blue-400 to-cyan-400 rounded-full transition-all duration-300" style="width: 16%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 문제 카드 -->
+            <div id="questionCard" class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-blue-100 card-shadow space-y-6">
+                <!-- 문제 번호 & 유형 태그 -->
+                <div class="flex items-center justify-between">
+                    <span id="qNumberBadge" class="font-jua text-xl sm:text-2xl text-blue-600 bg-blue-50 px-4 py-1 rounded-2xl">
+                        문제 1
+                    </span>
+                    <span id="qTypeBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-purple-100 text-purple-700">
+                        객관식 4지선다
+                    </span>
+                </div>
+
+                <!-- 질문 텍스트 -->
+                <div class="min-h-[80px] flex items-center">
+                    <h3 id="questionText" class="text-xl sm:text-2xl font-bold text-slate-800 leading-relaxed break-keep">
+                        여기에 문제가 표시됩니다.
+                    </h3>
+                </div>
+
+                <!-- 선택지 영역 (4지선다 또는 O/X) -->
+                <div id="optionsContainer" class="grid gap-3 sm:gap-4">
+                    <!-- 자바스크립트로 버튼 동적 생성 -->
+                </div>
+
+                <!-- 정답/오답 피드백 및 해설 박스 (선택 후 표시) -->
+                <div id="feedbackBox" class="hidden rounded-2xl p-5 border-2 space-y-3 animate-pop">
+                    <div class="flex items-center gap-3">
+                        <div id="feedbackIcon" class="w-10 h-10 rounded-full flex items-center justify-center text-white text-xl shrink-0">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <div>
+                            <h4 id="feedbackTitle" class="font-jua text-xl">정답입니다! 참 잘했어요!</h4>
+                            <p id="feedbackSub" class="text-xs font-bold opacity-80">핵심 개념을 아래에서 다시 확인해 보세요.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/80 rounded-xl p-4 text-slate-700 text-sm sm:text-base leading-relaxed border border-black/5">
+                        <span class="inline-block font-bold text-blue-600 mb-1">
+                            <i class="fa-solid fa-lightbulb text-amber-400 mr-1"></i>과학 실험실 해설
+                        </span>
+                        <p id="explanationText" class="break-keep">해설 내용이 들어갑니다.</p>
+                    </div>
+
+                    <div class="pt-2 flex justify-end">
+                        <button id="nextQuestionBtn" onclick="nextQuestion()"
+                            class="btn-3d w-full sm:w-auto px-8 py-3.5 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-jua text-xl flex items-center justify-center gap-2">
+                            <span id="nextBtnText">다음 문제로</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. 결과 리포트 화면 ==================== -->
+        <section id="resultView" class="hidden space-y-6 animate-pop">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 border-2 border-blue-100 card-shadow text-center space-y-6 relative overflow-hidden">
+                <!-- 상단 배지 아이콘 -->
+                <div id="resultTrophyBox" class="w-24 h-24 mx-auto bg-gradient-to-tr from-amber-300 to-yellow-500 rounded-full flex items-center justify-center text-white text-5xl shadow-lg animate-bounce-slow">
+                    <i class="fa-solid fa-medal"></i>
+                </div>
+
+                <div class="space-y-2">
+                    <span id="resultUnitLabel" class="inline-block bg-blue-50 text-blue-600 font-bold px-4 py-1 rounded-full text-sm">
+                        4학년 1학기 - 1. 자석의 이용
+                    </span>
+                    <h2 id="resultGradeTitle" class="font-jua text-3xl sm:text-4xl text-slate-800">
+                        최고의 꼬마 과학자 등급!
+                    </h2>
+                    <p id="resultMessage" class="text-slate-600 text-base sm:text-lg max-w-lg mx-auto break-keep">
+                        우와! 과학 개념을 완벽하게 이해하고 있네요. 정말 대단해요!
+                    </p>
+                </div>
+
+                <!-- 점수 요약 카드 3개 -->
+                <div class="grid grid-cols-3 gap-3 sm:gap-5 max-w-xl mx-auto">
+                    <div class="bg-blue-50 rounded-2xl p-4 border border-blue-100">
+                        <p class="text-xs sm:text-sm font-bold text-blue-500 mb-1">최종 점수</p>
+                        <p class="font-jua text-2xl sm:text-4xl text-blue-700"><span id="finalScore">100</span>점</p>
+                    </div>
+                    <div class="bg-emerald-50 rounded-2xl p-4 border border-emerald-100">
+                        <p class="text-xs sm:text-sm font-bold text-emerald-500 mb-1">정답 개수</p>
+                        <p class="font-jua text-2xl sm:text-4xl text-emerald-700"><span id="correctCount">6</span> / <span id="totalCount">6</span></p>
+                    </div>
+                    <div class="bg-orange-50 rounded-2xl p-4 border border-orange-100">
+                        <p class="text-xs sm:text-sm font-bold text-orange-500 mb-1">최고 연속정답</p>
+                        <p class="font-jua text-2xl sm:text-4xl text-orange-600"><span id="maxComboCount">6</span>콤보</p>
+                    </div>
+                </div>
+
+                <!-- 액션 버튼 그룹 -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
+                    <!-- 틀린 문제만 다시 풀기 버튼 (오답이 있을 때만 활성화) -->
+                    <button id="retryWrongBtn" onclick="retryWrongQuestions()"
+                        class="btn-3d hidden w-full sm:w-auto px-6 py-3.5 bg-rose-500 hover:bg-rose-600 text-white rounded-2xl font-jua text-lg flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span>틀린 문제만 다시 풀기 (<span id="wrongCountBadge">0</span>문제)</span>
+                    </button>
+
+                    <button onclick="restartCurrentQuiz()"
+                        class="btn-3d w-full sm:w-auto px-6 py-3.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-2xl font-jua text-lg flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-redo"></i>
+                        <span>이 단원 처음부터 다시 풀기</span>
+                    </button>
+
+                    <button onclick="goHome()"
+                        class="btn-3d w-full sm:w-auto px-6 py-3.5 bg-slate-700 hover:bg-slate-800 text-white rounded-2xl font-jua text-lg flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-list"></i>
+                        <span>다른 단원 선택하기</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 문제별 풀이 리뷰 (오답 노트 요약) -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 card-shadow space-y-4">
+                <h3 class="font-jua text-xl sm:text-2xl text-slate-800 flex items-center gap-2">
+                    <i class="fa-solid fa-clipboard-check text-blue-500"></i>
+                    <span>이번 퀴즈 결과 한눈에 보기</span>
+                </h3>
+                <div id="reviewList" class="space-y-3">
+                    <!-- 자바스크립트로 풀이 내역 동적 생성 -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 하단 푸터 -->
+    <footer class="text-center py-6 text-xs text-slate-400">
+        <p>초등학교 4학년 과학 (2022 개정 교육과정 · 천재교과서 단원 구성 기반)</p>
+    </footer>
+
+    <!-- 커스텀 알림 토스트 (alert 대체용) -->
+    <div id="toastMessage" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-800 text-white px-5 py-3 rounded-full text-sm font-bold shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-50 flex items-center gap-2">
+        <i class="fa-solid fa-circle-info text-cyan-400"></i>
+        <span id="toastText">알림 메시지</span>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * 1. 사운드 효과 매니저 (Web Audio API 활용 - 외부 파일 없이 효과음 생성)
+         * ============================================================================
+         */
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const now = audioCtx.currentTime;
+
+                if (type === 'correct') {
+                    // 맑고 경쾌한 딩동~ 소리 (도 - 미 - 솔)
+                    const notes = [523.25, 659.25, 783.99];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+                        gain.gain.setValueAtTime(0.15, now + idx * 0.08);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.35);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.08);
+                        osc.stop(now + idx * 0.08 + 0.35);
+                    });
+                } else if (type === 'wrong') {
+                    // 부드러운 오답 알림음 (낮은 띠-잉)
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.linearRampToValueAtTime(165, now + 0.3);
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'complete') {
+                    // 퀴즈 완료 팡파레
+                    const fanfare = [523.25, 659.25, 783.99, 1046.50];
+                    fanfare.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+                        gain.gain.setValueAtTime(0.15, now + idx * 0.1);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.5);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.1);
+                        osc.stop(now + idx * 0.1 + 0.5);
+                    });
+                } else if (type === 'click') {
+                    // 가벼운 버튼 클릭음
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(600, now);
+                    gain.gain.setValueAtTime(0.06, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.06);
+                }
+            } catch (e) {
+                console.warn('Audio playback skipped:', e);
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('soundIcon');
+            const btn = document.getElementById('soundToggleBtn');
+            if (soundEnabled) {
+                icon.className = 'fa-solid fa-volume-high text-lg';
+                btn.classList.replace('bg-slate-100', 'bg-amber-50');
+                btn.classList.replace('text-slate-400', 'text-amber-600');
+                playSound('click');
+                showToast('효과음이 켜졌습니다 🔊');
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-lg';
+                btn.classList.replace('bg-amber-50', 'bg-slate-100');
+                btn.classList.replace('text-amber-600', 'text-slate-400');
+                showToast('효과음이 꺼졌습니다 🔇');
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastMessage');
+            document.getElementById('toastText').textContent = msg;
+            toast.classList.remove('opacity-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2200);
+        }
+
+        /**
+         * ============================================================================
+         * 2. 2022 개정 교육과정 초등 4학년 과학 (천재교과서) 단원 및 문제 데이터 (총 48문항)
+         * ============================================================================
+         */
+        const UNITS = [
+            // 1학기 단원
+            {
+                id: '4-1-1',
+                semester: 1,
+                number: '1단원',
+                title: '자석의 이용',
+                subtitle: '자석의 성질과 나침반, 자석의 활용',
+                icon: 'fa-magnet',
+                color: 'from-rose-500 to-red-500',
+                badgeBg: 'bg-rose-100 text-rose-700'
+            },
+            {
+                id: '4-1-2',
+                semester: 1,
+                number: '2단원',
+                title: '물의 상태 변화',
+                subtitle: '얼음, 물, 수증기의 변신과 부피·무게 변화',
+                icon: 'fa-droplet',
+                color: 'from-sky-400 to-blue-600',
+                badgeBg: 'bg-sky-100 text-sky-700'
+            },
+            {
+                id: '4-1-3',
+                semester: 1,
+                number: '3단원',
+                title: '땅의 변화',
+                subtitle: '강과 바닷가 주변의 지형과 화산·지진 기초',
+                icon: 'fa-mountain',
+                color: 'from-amber-500 to-orange-600',
+                badgeBg: 'bg-amber-100 text-amber-700'
+            },
+            {
+                id: '4-1-4',
+                semester: 1,
+                number: '4단원',
+                title: '다양한 생물과 우리 생활',
+                subtitle: '균류, 원생생물, 세균의 특징과 영향',
+                icon: 'fa-microscope',
+                color: 'from-emerald-400 to-teal-600',
+                badgeBg: 'bg-emerald-100 text-emerald-700'
+            },
+            // 2학기 단원
+            {
+                id: '4-2-1',
+                semester: 2,
+                number: '1단원',
+                title: '밤하늘 관찰',
+                subtitle: '달의 모양 변화와 행성, 별자리 이야기',
+                icon: 'fa-moon',
+                color: 'from-indigo-500 to-purple-600',
+                badgeBg: 'bg-indigo-100 text-indigo-700'
+            },
+            {
+                id: '4-2-2',
+                semester: 2,
+                number: '2단원',
+                title: '생물과 환경',
+                subtitle: '생태계의 구성 요소와 먹이사슬·먹이그물',
+                icon: 'fa-seedling',
+                color: 'from-green-500 to-lime-600',
+                badgeBg: 'bg-green-100 text-green-700'
+            },
+            {
+                id: '4-2-3',
+                semester: 2,
+                number: '3단원',
+                title: '여러 가지 기체',
+                subtitle: '산소와 이산화 탄소의 성질, 기체의 무게와 부피',
+                icon: 'fa-wind',
+                color: 'from-cyan-500 to-blue-500',
+                badgeBg: 'bg-cyan-100 text-cyan-700'
+            },
+            {
+                id: '4-2-4',
+                semester: 2,
+                number: '4단원',
+                title: '기후변화와 우리 생활',
+                subtitle: '지구 온난화의 원인과 탄소 중립 실천 방법',
+                icon: 'fa-earth-asia',
+                color: 'from-teal-500 to-emerald-600',
+                badgeBg: 'bg-teal-100 text-teal-700'
+            }
+        ];
+
+        const QUESTIONS = [
+            // ---------------- [4-1-1] 1학기 1단원: 자석의 이용 (6문제) ----------------
+            {
+                id: 'q101', unitId: '4-1-1', type: 'mc',
+                question: '다음 중 막대자석에 가장 잘 붙는 물체는 무엇인가요?',
+                options: ['플라스틱 자', '철로 만든 클립', '나무 젓가락', '고무 지우개'],
+                answer: 1,
+                explanation: '자석은 철로 된 물체를 끌어당기는 성질이 있어요. 플라스틱, 나무, 고무, 유리 등은 자석에 붙지 않아요.'
+            },
+            {
+                id: 'q102', unitId: '4-1-1', type: 'mc',
+                question: '막대자석을 철 클립 더미에 가까이 가져갔을 때, 클립이 가장 많이 달라붙는 곳은 어디인가요?',
+                options: ['자석의 한가운데 부분', '자석의 양쪽 끝부분(극)', '자석의 위쪽 면 전체', '어느 곳이나 똑같이 붙는다'],
+                answer: 1,
+                explanation: '자석에서 철로 된 물체가 가장 많이 붙는 양쪽 끝부분을 자석의 "극(N극, S극)"이라고 하며, 이곳의 자석 힘이 가장 세답니다.'
+            },
+            {
+                id: 'q103', unitId: '4-1-1', type: 'ox',
+                question: '자석의 N극과 다른 자석의 N극을 가까이 가져가면 서로 끌어당긴다.',
+                options: ['O (그렇다)', 'X (아니다)'],
+                answer: 1,
+                explanation: '같은 극(N극과 N극, S극과 S극)끼리는 서로 밀어내고, 다른 극(N극과 S극)끼리는 서로 끌어당겨요!'
+            },
+            {
+                id: 'q104', unitId: '4-1-1', type: 'mc',
+                question: '자석을 실에 매달아 공중에 띄우거나 물에 띄웠을 때, 자석이 멈추면 어느 방향을 가리키나요?',
+                options: ['동쪽과 서쪽', '북쪽과 남쪽', '하늘과 땅', '계속 빙글빙글 돈다'],
+                answer: 1,
+                explanation: '자유롭게 움직일 수 있는 자석은 항상 일정한 방향을 가리키는데, N극은 북쪽, S극은 남쪽을 가리킵니다. 이것이 나침반의 원리예요!'
+            },
+            {
+                id: 'q105', unitId: '4-1-1', type: 'mc',
+                question: '나침반 바늘(자석) 옆에 막대자석의 S극을 가까이 가져가면, 나침반 바늘의 어느 극이 자석 쪽으로 끌려올까요?',
+                options: ['N극', 'S극', '동쪽 끝', '움직이지 않는다'],
+                answer: 0,
+                explanation: '나침반 바늘도 작은 자석이에요! 자석의 S극은 다른 극인 나침반 바늘의 N극을 끌어당깁니다.'
+            },
+            {
+                id: 'q106', unitId: '4-1-1', type: 'ox',
+                question: '자석과 철로 된 클립 사이에 얇은 종이 한 장을 끼우면 자석이 클립을 전혀 끌어당기지 못한다.',
+                options: ['O (그렇다)', 'X (아니다)'],
+                answer: 1,
+                explanation: '자석과 철로 된 물체 사이에 종이나 얇은 플라스틱 판이 있어도 자석의 힘은 통과하여 철로 된 물체를 끌어당길 수 있어요.'
+            },
+
+            // ---------------- [4-1-2] 1학기 2단원: 물의 상태 변화 (6문제) ----------------
+            {
+                id: 'q201', unitId: '4-1-2', type: 'mc',
+                question: '물이 얼어 얼음이 될 때 일어나는 변화로 옳은 것은 무엇인가요?',
+                options: ['무게가 늘어나고 부피는 줄어든다.', '무게는 변하지 않고 부피가 늘어난다.', '무게가 줄어들고 부피도 줄어든다.', '무게와 부피 모두 변하지 않는다.'],
+                answer: 1,
+                explanation: '물이 얼음이 되면 상태만 변할 뿐 물의 양은 같으므로 무게는 변하지 않지만, 부피는 약 10% 정도 늘어나요! 그래서 페트병에 물을 가득 채워 얼리면 병이 부풀어 올라요.'
+            },
+            {
+                id: 'q202', unitId: '4-1-2', type: 'mc',
+                question: '얼음이 녹아 물이 되는 현상을 무엇이라고 부르나요?',
+                options: ['응고', '융해', '증발', '응결'],
+                answer: 1,
+                explanation: '고체인 얼음이 열을 얻어 액체인 물로 변하는 현상을 "융해"라고 해요. 반대로 물이 얼음이 되는 것은 "응고"입니다.'
+            },
+            {
+                id: 'q203', unitId: '4-1-2', type: 'ox',
+                question: '젖은 빨래가 마르거나 어항 속 물이 조금씩 줄어드는 것은 물이 수증기로 변해 공기 중으로 날아가는 "증발" 때문이다.',
+                options: ['O (그렇다)', 'X (아니다)'],
+                answer: 0,
+                explanation: '맞아요! 물이 끓지 않아도 표면에서 수증기로 변해 공기 중으로 흩어지는 현상을 "증발"이라고 합니다.'
+            },
+            {
+                id: 'q204', unitId: '4-1-2', type: 'mc',
+                question: '차가운 얼음물이 담긴 컵 표면에 물방울이 맺히는 까닭은 무엇인가요?',
+                options: ['컵 안의 물이 컵 벽을 뚫고 새어 나와서', '공기 중의 수증기가 차가운 컵 표면에 닿아 물로 변해서', '얼음이 녹으면서 컵 밖으로 넘쳐서', '컵 자체가 녹아서'],
+                answer: 1,
+                explanation: '공기 속에 눈에 보이지 않게 떠다니던 수증기가 차가운 컵 표면을 만나 식으면서 작은 물방울로 변하는 "응결" 현상 때문이에요!'
+            },
+            {
+                id: 'q205', unitId: '4-1-2', type: 'mc',
+                question: '물(액체)이 끓어서 수증기(기체)로 변할 때의 특징으로 옳은 것은?',
+                options: ['부피가 매우 크게 늘어난다.', '무게가 두 배로 무거워진다.', '하얀 김이 바로 수증기이다.', '0도에서 물이 끓기 시작한다.'],
+                answer: 0,
+                explanation: '물이 수증기로 변하면 부피가 약 1,700배 정도로 엄청나게 늘어나요! 참고로 주전자 주둥이에서 보이는 하얀 김은 수증기가 식어서 된 아주 작은 물방울이에요.'
+            },
+            {
+                id: 'q206', unitId: '4-1-2', type: 'ox',
+                question: '얼음과 수증기는 모습은 다르지만 모두 "물"이라는 같은 물질이 상태만 바뀐 것이다.',
+                options: ['O (그렇다)', 'X (아니다)'],
+                answer: 0,
+                explanation: '얼음(고체), 물(액체), 수증기(기체)는 온도에 따라 상태만 달라졌을 뿐 본래 모두 같은 물질(물)입니다.'
+            },
+
+            // ---------------- [4-1-3] 1학기 3단원: 땅의 변화 (6문제) ----------------
+            {
+                id: 'q301', unitId: '4-1-3', type: 'mc',
+                question: '흐르는 강물이 땅의 모습을 변화시키는 세 가지 작용을 바르게 짝지은 것은 무엇인가요?',
+                options: ['침식 작용, 운반 작용, 퇴적 작용', '증발 작용, 응결 작용, 융해 작용', '광합성 작용, 호흡 작용, 소화 작용', '자성 작용, 마찰 작용, 탄성 작용'],
+                answer: 0,
+                explanation: '흐르는 물은 흙과 돌을 깎고(침식), 깎인 돌과 흙을 실어 나르며(운반), 강폭이 넓어지거나 느려지는 곳에 쌓아(퇴적) 땅의 모습을 바꿔요.'
+            },
+            {
+                id: 'q302', unitId: '4-1-3', type: 'mc',
+                question: '강의 상류에서 하류로 내려갈수록 강변에 있는 돌의 크기와 모양은 어떻게 변하나요?',
+                options: ['크기가 커지고 모서리가 뾰족해진다.', '크기가 작아지고 모서리가 둥글둥글해진다.', '크기와 모양이 전혀 변하지 않는다.', '모두 네모난 모양으로 바뀐다.'],
+                answer: 1,
+                explanation: '강물이 돌을 운반하면서 돌끼리 서로 부딪치고 깎여서 하류로 갈수록 크기가 작아지고 둥글둥글한 자갈이나 모래가 된답니다.'
+            },
+            {
+                id: 'q303', unitId: '4-1-3', type: 'ox',
+                question: '강물이 바다와 만나는 강의 하류에서는 강폭이 넓어지고 물이 천천히 흐르기 때문에 퇴적 작용이 활발하게 일어난다.',
+                options: ['O (그렇다)', 'X (아니다)'],
+                answer: 0,
+                explanation: '정답입니다! 강 하류에서는 물의 속도가 느려져 운반해 온 모래와 진흙이 많이 쌓이면서 넓은 모래사장이나 삼각주가 만들어져요.'
+            },
+            {
+                id: 'q304', unitId: '4-1-3', type: 'mc',
+                question: '바닷가에서 파도의 침식 작용(깎는 작용)으로 만들어지는 지형으로 알맞은 것은 무엇인가요?',
+                options: ['넓은 모래사장(해수욕장)', '해식 절벽과 해식 동굴', '삼각주', 'V자 모양의 깊은 계곡'],
+                answer: 1,
+                explanation: '파도가 바위 해안을 계속 때려 깎아내면 가파른 절벽(해식 절벽)이나 바위 동굴(해식 동굴)이 만들어져요. 모래사장은 파도의 퇴적 작용으로 만들어집니다.'
+            },
+            {
+                id: 'q305', unitId: '4-1-3', type: 'mc',
+                question: '화산 활동이 일어날 때 땅속 깊은 곳의 마그마가 지표면 밖으로 흘러나온 것을 무엇이라고 하나요?',
+                options: ['용암', '화산재', '지하수', '석회암'],
+                answer: 0,
+                explanation: '땅속에 녹아 있는 암석 물질은 "마그마", 이것이 땅 밖으로 분출되어 흘러나오면 "용암"이라고 부릅니다!'
+            },
+            {
+                id: 'q306', unitId: '4-1-3', type: 'ox',
+                question: '지진이 발생했을 때 건물 안에 있다면 엘리베이터를 타고 빠르게 1층으로 내려가야 한다.',
+                options: ['O (그렇다)', 'X (아니다)'],
+                answer: 1,
+                explanation: '지진 시에는 정전으로 엘리베이터에 갇힐 수 있으므로 절대 타면 안 돼요! 먼저 튼튼한 탁자 아래로 들어가 머리를 보호하고, 흔들림이 멈춘 뒤 계단으로 대피해야 합니다.'
+            },
+
+            // ---------------- [4-1-4] 1학기 4단원: 다양한 생물과 우리 생활 (6문제) ----------------
+            {
+                id: 'q401', unitId: '4-1-4', type: 'mc',
+                question: '버섯과 곰팡이는 동물과 식물이 아닌 어떤 생물 무리에 속하나요?',
+                options: ['균류', '원생생물', '세균', '곤충류'],
+                answer: 0,
+                explanation: '버섯과 곰팡이는 스스로 양분을 만들지 못하고 죽은 생물이나 다른 생물에서 양분을 얻어 살아가는 "균류"에 속해요.'
+            },
+            {
+                id: 'q402', unitId: '4-1-4', type: 'mc',
+                question: '곰팡이가 가장 잘 자라는 환경 조건으로 옳은 것은 무엇인가요?',
+                options: ['차갑고 건조한 곳', '따뜻하고 축축하며 양분이 있는 곳', '햇빛이 강하고 바싹 마른 곳', '얼음이 어는 냉동실 안'],
+                answer: 1,
+                explanation: '곰팡이는 따뜻하고 습기가 많으며(축축하고) 양분이 있는 곳에서 아주 빠르게 번식해요. 장마철에 곰팡이가 잘 피는 이유죠!'
+            },
+            {
+                id: 'q403', unitId: '4-1-4', type: 'mc',
+                question: '연못이나 하천의 물속에 살며, 현미경으로 관찰할 수 있는 짚신벌레와 해캄은 어떤 무리에 속하나요?',
+                options: ['원생생물', '균류', '세균', '포유류'],
+                answer: 0,
+                explanation: '짚신벌레, 아메바, 해캄 등은 주로 물속에 살며 동물이나 식물, 균류에 속하지 않는 "원생생물"입니다.'
+            },
+            {
+                id: 'q404', unitId: '4-1-4', type: 'ox',
+                question: '세균은 우리 눈에 보이지 않을 정도로 매우 작으며, 흙, 물, 공기, 우리 몸 등 지구 어디에나 살고 있다.',
+                options: ['O (그렇다)', 'X (아니다)'],
+                answer: 0,
+                explanation: '맞아요! 세균은 크기가 매우 작아 고배율 현미경으로만 볼 수 있으며, 공 모양, 막대 모양, 나선 모양 등 다양한 생김새로 어디에나 살고 있어요.'
+            },
+            {
+                id: 'q405', unitId: '4-1-4', type: 'mc',
+                question: '다음 중 세균이나 균류가 우리 생활에 이로운 도움을 주는 예가 아닌 것은 무엇인가요?',
+                options: ['요구르트나 김치를 발효시킬 때', '죽은 생물을 분해하여 자연으로 돌려보낼 때', '음식을 상하게 하거나 식중독을 일으킬 때', '메주를 띄워 된장과 간장을 만들 때'],
+                answer: 2,
+                explanation: '음식을 상하게 하거나 질병을 일으키는 것은 해로운 영향이에요. 반대로 발효 식품을 만들고 자연의 쓰레기를 분해해 주는 것은 아주 고마운 일입니다!'
+            },
+            {
+                id: 'q406', unitId: '4-1-4', type: 'ox',
+                question: '해캄은 초록색을 띠고 있어 햇빛을 받아 스스로 양분을 만들 수 있다.',
+                options: ['O (그렇다)', 'X (아니다)'],
+                answer: 0,
+                explanation: '원생생물 중 해캄이나 유글레나처럼 엽록체를 가진 생물은 식물처럼 햇빛을 이용해 스스로 양분을 만들 수 있어요!'
+            },
+
+            // ---------------- [4-2-1] 2학기 1단원: 밤하늘 관찰 (6문제) ----------------
+            {
+                id: 'q501', unitId: '4-2-1', type: 'mc',
+                question: '음력 15일경 밤하늘에서 볼 수 있는 둥글고 밝은 달의 이름은 무엇인가요?',
+                options: ['초승달', '상현달', '보름달', '그믐달'],
+                answer: 2,
+                explanation: '음력 2~3일경에는 초승달, 7~8일경에는 오른쪽 반달인 상현달, 15일경에는 둥근 보름달, 22~23일경에는 왼쪽 반달인 하현달을 볼 수 있어요.'
+            },
+            {
+                id: 'q502', unitId: '4-2-1', type: 'mc',
+                question: '여러 날 동안 같은 시각에 달을 관찰하면 달의 모양과 위치는 어떻게 변하나요?',
+                options: ['모양만 변하고 위치는 항상 같다.', '모양과 위치가 모두 매일 조금씩 변한다.', '모양은 항상 같고 위치만 변한다.', '한 달 동안 전혀 변하지 않는다.'],
+                answer: 1,
+                explanation: '달은 지구를 중심으로 돌기 때문에 여러 날 동안 같은 시각에 관찰하면 초승달→상현달→보름달→하현달로 모양이 변하고, 위치도 서쪽에서 동쪽으로 매일 조금씩 옮겨가요!'
+            },
+            {
+                id: 'q503', unitId: '4-2-1', type: 'mc',
+                question: '태양계 행성 중 아름다운 고리를 가지고 있으며 크기가 두 번째로 큰 행성은 무엇인가요?',
+                options: ['수성', '화성', '토성', '금성'],
+                answer: 2,
+                explanation: '토성은 얼음과 암석 조각으로 이루어진 크고 아름다운 고리를 가지고 있는 태양계의 대표적인 행성이에요.'
+            },
+            {
+                id: 'q504', unitId: '4-2-1', type: 'ox',
+                question: '밤하늘에서 스스로 빛을 내는 천체는 "행성"이고, 태양 빛을 반사하여 빛나는 천체는 "별(항성)"이다.',
+                options: ['O (그렇다)', 'X (아니다)'],
+                answer: 1,
+                explanation: '반대예요! 스스로 빛을 내는 천체가 "별(항성)"이고, 지구·화성·목성처럼 스스로 빛을 내지 못하고 태양 빛을 반사해서 보이는 천체가 "행성"입니다.'
+            },
+            {
+                id: 'q505', unitId: '4-2-1', type: 'mc',
+                question: '밤하늘에서 북쪽 하늘의 방향을 찾을 때 길잡이가 되는 별자리와 별을 바르게 짝지은 것은?',
+                options: ['북두칠성(큰곰자리)과 카시오페이아자리 → 북극성', '오리온자리 → 시리우스', '거문고자리 → 직녀성', '독수리자리 → 견우성'],
+                answer: 0,
+                explanation: '국자 모양의 북두칠성과 W자 모양의 카시오페이아자리를 이용하면 항상 정북쪽에 위치해 움직이지 않는 것처럼 보이는 "북극성"을 쉽게 찾을 수 있어요!'
+            },
+            {
+                id: 'q506', unitId: '4-2-1', type: 'ox',
+                question: '태양계에서 가장 크기가 큰 행성은 목성이다.',
+                options: ['O (그렇다)', 'X (아니다)'],
+                answer: 0,
+                explanation: '맞아요! 태양계 8개 행성 중 가장 큰 행성은 목성이고, 가장 작은 행성은 태양과 가장 가까운 수성입니다.'
+            },
+
+            // ---------------- [4-2-2] 2학기 2단원: 생물과 환경 (6문제) ----------------
+            {
+                id: 'q601', unitId: '4-2-2', type: 'mc',
+                question: '생태계를 이루는 요소 중 "비생물적 요소"에 해당하는 것끼리 묶인 것은 무엇인가요?',
+                options: ['햇빛, 물, 온도, 흙', '소나무, 토끼, 메뚜기', '곰팡이, 세균, 지렁이', '개구리, 뱀, 매'],
+                answer: 0,
+                explanation: '생태계는 살아 있는 "생물적 요소(생산자, 소비자, 분해자)"와 생물을 둘러싼 환경인 "비생물적 요소(햇빛, 물, 공기, 온도, 흙 등)"로 이루어져 있어요.'
+            },
+            {
+                id: 'q602', unitId: '4-2-2', type: 'mc',
+                question: '생태계에서 햇빛을 이용해 스스로 양분을 만드는 식물과 같은 생물을 무엇이라고 부르나요?',
+                options: ['생산자', '소비자', '분해자', '포식자'],
+                answer: 0,
+                explanation: '식물처럼 스스로 살아가는 데 필요한 양분을 만드는 생물을 "생산자"라고 해요. 다른 생물을 먹어 양분을 얻는 동물은 "소비자"입니다.'
+            },
+            {
+                id: 'q603', unitId: '4-2-2', type: 'mc',
+                question: '다음 먹이 사슬의 순서로 가장 알맞은 것은 무엇인가요?',
+                options: ['벼 → 메뚜기 → 개구리 → 뱀', '메뚜기 → 벼 → 뱀 → 개구리', '뱀 → 개구리 → 메뚜기 → 벼', '개구리 → 메뚜기 → 벼 → 뱀'],
+                answer: 0,
+                explanation: '먹이 사슬은 생산자(벼)에서 시작하여 초식 동물(메뚜기), 육식 동물(개구리 → 뱀) 순서로 먹고 먹히는 관계가 사슬처럼 연결됩니다.'
+            },
+            {
+                id: 'q604', unitId: '4-2-2', type: 'ox',
+                question: '자연 생태계에서는 여러 개의 먹이 사슬이 서로 얽혀 그물처럼 복잡하게 연결된 "먹이 그물"을 이루고 있다.',
+                options: ['O (그렇다)', 'X (아니다)'],
+                answer: 0,
+                explanation: '맞아요! 한 생물이 여러 종류의 먹이를 먹거나 여러 동물에게 먹히기 때문에 실제 생태계는 복잡한 "먹이 그물"을 형성하여 생태계 평형을 유지해요.'
+            },
+            {
+                id: 'q605', unitId: '4-2-2', type: 'mc',
+                question: '낙엽이나 동물의 사체를 잘게 분해하여 자연으로 돌려보내는 역할을 하는 "분해자"의 예는 무엇인가요?',
+                options: ['버섯과 곰팡이, 세균', '토끼와 사슴', '소나무와 민들레', '호랑이와 독수리'],
+                answer: 0,
+                explanation: '버섯, 곰팡이, 세균은 죽은 생물이나 배설물을 분해해 양분을 얻고, 그 결과 자연을 깨끗하게 정화하는 고마운 "분해자"입니다.'
+            },
+            {
+                id: 'q606', unitId: '4-2-2', type: 'ox',
+                question: '선인장의 잎이 가시 모양으로 변한 것은 사막처럼 물이 부족한 환경에 적응한 결과이다.',
+                options: ['O (그렇다)', 'X (아니다)'],
+                answer: 0,
+                explanation: '생물은 자신이 살아가는 환경(비생물적 요소)에 알맞게 몸의 형태나 생활 방식을 적응시키며 살아갑니다. 선인장은 수분 증발을 막기 위해 잎이 가시로 변했어요.'
+            },
+
+            // ---------------- [4-2-3] 2학기 3단원: 여러 가지 기체 (6문제) ----------------
+            {
+                id: 'q701', unitId: '4-2-3', type: 'mc',
+                question: '공기를 이루는 기체 중 다른 물질이 타는 것을 돕고, 생물이 숨 쉴 때 꼭 필요한 기체는 무엇인가요?',
+                options: ['산소', '이산화 탄소', '질소', '수증기'],
+                answer: 0,
+                explanation: '산소는 색깔과 냄새가 없으며, 다른 물질이 잘 타도록 돕고 우리와 같은 생물이 호흡하는 데 꼭 필요한 기체예요.'
+            },
+            {
+                id: 'q702', unitId: '4-2-3', type: 'mc',
+                question: '이산화 탄소의 성질을 알아보기 위해 투명한 석회수에 이산화 탄소를 넣고 흔들면 어떤 변화가 나타나나요?',
+                options: ['석회수가 뿌옇게 흐려진다.', '석회수가 빨간색으로 변한다.', '석회수가 얼음으로 변한다.', '아무런 변화가 없다.'],
+                answer: 0,
+                explanation: '이산화 탄소는 맑은 석회수를 뿌옇게 흐리게 만드는 특별한 성질이 있어요! 이 실험으로 이산화 탄소가 있는지 확인할 수 있답니다.'
+            },
+            {
+                id: 'q703', unitId: '4-2-3', type: 'ox',
+                question: '이산화 탄소는 다른 물질이 타는 것을 막아주는 성질이 있어 불을 끄는 소화기에 이용된다.',
+                options: ['O (그렇다)', 'X (아니다)'],
+                answer: 0,
+                explanation: '정답입니다! 이산화 탄소는 공기보다 무겁고 불을 끄는 성질이 있어서 소화기나 탄산음료, 드라이아이스 등에 널리 이용돼요.'
+            },
+            {
+                id: 'q704', unitId: '4-2-3', type: 'mc',
+                question: '공기가 들어 있는 풍선을 양팔저울의 한쪽에 매달고 바람을 더 불어 넣으면 어떻게 될까요?',
+                options: ['공기를 더 넣은 쪽으로 저울이 기운다.', '공기를 더 넣은 쪽이 위로 올라간다.', '저울이 수평을 그대로 유지한다.', '풍선이 하늘로 날아간다.'],
+                answer: 0,
+                explanation: '기체도 눈에 보이지 않지만 분명히 무게를 가지고 있어요! 따라서 공기를 더 많이 넣은 풍선 쪽이 더 무거워져 아래로 기웁니다.'
+            },
+            {
+                id: 'q705', unitId: '4-2-3', type: 'mc',
+                question: '입구를 막은 주사기의 피스톤을 힘껏 누르면 주사기 안 공기의 부피는 어떻게 변하나요?',
+                options: ['부피가 줄어든다.', '부피가 늘어난다.', '부피가 전혀 변하지 않는다.', '공기가 액체로 변한다.'],
+                answer: 0,
+                explanation: '기체는 힘을 가하면 부피가 줄어들고, 누르던 힘을 빼면 다시 원래의 부피로 되돌아가는 성질이 있어요. 튜브나 에어 매트리스가 푹신한 이유도 이 때문이죠!'
+            },
+            {
+                id: 'q706', unitId: '4-2-3', type: 'ox',
+                question: '찌그러진 탁구공을 뜨거운 물에 넣으면 탁구공 안의 공기가 데워지면서 부피가 커져 다시 둥글게 펴진다.',
+                options: ['O (그렇다)', 'X (아니다)'],
+                answer: 0,
+                explanation: '기체는 온도가 높아지면 부피가 커지고(팽창), 온도가 낮아지면 부피가 작아져요(수축). 그래서 뜨거운 물에 넣으면 탁구공이 원래 모양으로 돌아옵니다.'
+            },
+
+            // ---------------- [4-2-4] 2학기 4단원: 기후변화와 우리 생활 (6문제) ----------------
+            {
+                id: 'q801', unitId: '4-2-4', type: 'mc',
+                question: '지구의 평균 기온이 점점 높아지는 "지구 온난화"의 가장 큰 원인은 무엇인가요?',
+                options: ['화석 연료 사용 증가로 온실가스(이산화 탄소 등)가 많아져서', '나무를 너무 많이 심어서', '겨울철에 눈이 너무 많이 내려서', '자전거를 타는 사람이 늘어나서'],
+                answer: 0,
+                explanation: '석탄, 석유 같은 화석 연료를 많이 태우면서 이산화 탄소 등 온실가스가 공기 중에 너무 많이 쌓여 지구의 열이 밖으로 빠져나가지 못해 지구가 뜨거워지고 있어요.'
+            },
+            {
+                id: 'q802', unitId: '4-2-4', type: 'mc',
+                question: '기후변화가 심해지면서 지구 곳곳에서 나타나는 현상이 아닌 것은 무엇인가요?',
+                options: ['북극과 남극의 빙하가 녹아 해수면이 높아진다.', '폭염, 홍수, 가뭄 같은 이상 기후가 자주 발생한다.', '북극곰 등 동식물의 서식지가 줄어든다.', '사계절의 날씨가 매년 똑같이 안정된다.'],
+                answer: 3,
+                explanation: '기후변화로 인해 계절의 균형이 깨지고, 기록적인 폭염이나 폭우, 산불, 해수면 상승 등 심각한 문제들이 발생하고 있어요.'
+            },
+            {
+                id: 'q803', unitId: '4-2-4', type: 'ox',
+                question: '기후변화를 막기 위해서는 화석 연료 대신 태양광, 풍력 같은 신재생 에너지의 사용을 늘려야 한다.',
+                options: ['O (그렇다)', 'X (아니다)'],
+                answer: 0,
+                explanation: '맞아요! 온실가스를 배출하지 않는 태양광, 풍력, 수력 등의 깨끗한 신재생 에너지를 사용하는 것이 기후변화 대응에 매우 중요합니다.'
+            },
+            {
+                id: 'q804', unitId: '4-2-4', type: 'mc',
+                question: '우리가 일상생활에서 온실가스를 줄이기 위해 실천할 수 있는 올바른 행동은 무엇인가요?',
+                options: ['가까운 거리는 걸어가거나 자전거를 탄다.', '방에 사람이 없어도 전등을 항상 켜 둔다.', '일회용 종이컵과 플라스틱 빨대를 매일 사용한다.', '음식을 남기더라도 욕심껏 많이 담는다.'],
+                answer: 0,
+                explanation: '가까운 거리는 걷거나 대중교통을 이용하고, 안 쓰는 플러그 뽑기, 텀블러 사용하기, 음식물 쓰레기 줄이기 등이 지구를 지키는 멋진 실천이에요!'
+            },
+            {
+                id: 'q805', unitId: '4-2-4', type: 'mc',
+                question: '배출하는 이산화 탄소의 양과 흡수하는 이산화 탄소의 양을 같게 만들어 실질적인 배출량을 "0"으로 만드는 것을 무엇이라고 하나요?',
+                options: ['탄소 중립', '지구 온난화', '해수면 상승', '사막화 현상'],
+                answer: 0,
+                explanation: '탄소 배출을 최대한 줄이고, 남은 탄소는 나무 심기 등으로 흡수하여 순배출량을 0으로 만드는 것을 "탄소 중립(Net-Zero)"이라고 해요.'
+            },
+            {
+                id: 'q806', unitId: '4-2-4', type: 'ox',
+                question: '종이, 캔, 플라스틱 등을 올바르게 분리배출하고 재활용하는 것도 에너지를 아끼고 온실가스를 줄이는 좋은 방법이다.',
+                options: ['O (그렇다)', 'X (아니다)'],
+                answer: 0,
+                explanation: '자원 재활용을 하면 새로운 물건을 만들 때 드는 막대한 에너지와 온실가스 배출을 크게 줄일 수 있답니다!'
+            }
+        ];
+
+        /**
+         * ============================================================================
+         * 3. 애플리케이션 상태 관리 변수
+         * ============================================================================
+         */
+        let currentSemesterFilter = 'all';
+        let currentQuizMode = 'unit'; // 'unit' | 'all' | 'retry'
+        let currentUnit = null;
+        let activeQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let combo = 0;
+        let maxCombo = 0;
+        let userAnswers = []; // 각 문제별 풀이 기록 { question, selectedIndex, isCorrect }
+        let isAnswered = false;
+
+        /**
+         * ============================================================================
+         * 4. 초기화 및 홈 화면 렌더링
+         * ============================================================================
+         */
+        window.onload = function () {
+            renderUnits('all');
+            // 저장된 학생 이름 불러오기
+            const savedName = localStorage.getItem('sci4_student_name');
+            if (savedName) {
+                document.getElementById('studentNameInput').value = savedName;
+                updateStudentBadge(savedName);
+            }
+        };
+
+        function saveStudentName() {
+            playSound('click');
+            const input = document.getElementById('studentNameInput');
+            const name = input.value.trim();
+            if (name) {
+                localStorage.setItem('sci4_student_name', name);
+                updateStudentBadge(name);
+                showToast(`반가워요, ${name} 대원! 🎉`);
+            } else {
+                localStorage.removeItem('sci4_student_name');
+                document.getElementById('studentBadge').classList.add('hidden');
+                showToast('이름이 초기화되었습니다.');
+            }
+        }
+
+        function updateStudentBadge(name) {
+            const badge = document.getElementById('studentBadge');
+            document.getElementById('displayStudentName').textContent = name + ' 대원';
+            badge.classList.remove('hidden');
+            badge.classList.add('flex');
+        }
+
+        function filterSemester(sem) {
+            playSound('click');
+            currentSemesterFilter = sem;
+
+            // 탭 버튼 스타일 업데이트
+            document.querySelectorAll('.semester-tab').forEach(btn => {
+                btn.className = 'semester-tab flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-slate-900 transition-all';
+            });
+            const activeTab = document.getElementById(`tab-${sem}`);
+            activeTab.className = 'semester-tab flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-bold bg-white text-blue-600 shadow-sm transition-all';
+
+            renderUnits(sem);
+        }
+
+        function renderUnits(semesterFilter) {
+            const grid = document.getElementById('unitGrid');
+            grid.innerHTML = '';
+
+            const filtered = semesterFilter === 'all'
+                ? UNITS
+                : UNITS.filter(u => u.semester === semesterFilter);
+
+            filtered.forEach(unit => {
+                const qCount = QUESTIONS.filter(q => q.unitId === unit.id).length;
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-3xl p-5 sm:p-6 border-2 border-slate-100 hover:border-blue-300 card-shadow transition-all hover:-translate-y-1 flex flex-col justify-between gap-4 cursor-pointer group';
+                card.onclick = () => startUnitQuiz(unit.id);
+
+                card.innerHTML = `
+                    <div class="flex items-start gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${unit.color} text-white flex items-center justify-center text-2xl shrink-0 shadow-md group-hover:scale-110 transition-transform">
+                            <i class="fa-solid ${unit.icon}"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full ${unit.badgeBg}">
+                                    4학년 ${unit.semester}학기 · ${unit.number}
+                                </span>
+                                <span class="text-xs font-bold text-slate-400">
+                                    ${qCount}문제
+                                </span>
+                            </div>
+                            <h3 class="font-jua text-xl sm:text-2xl text-slate-800 group-hover:text-blue-600 transition-colors">
+                                ${unit.title}
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slate-500 line-clamp-1">
+                                ${unit.subtitle}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-blue-500">
+                        <span>실험실 입장하기</span>
+                        <span class="w-8 h-8 rounded-full bg-blue-50 group-hover:bg-blue-500 group-hover:text-white flex items-center justify-center transition-colors">
+                            <i class="fa-solid fa-play text-xs"></i>
+                        </span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        /**
+         * ============================================================================
+         * 5. 퀴즈 시작 및 진행 로직
+         * ============================================================================
+         */
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function startUnitQuiz(unitId) {
+            playSound('click');
+            currentQuizMode = 'unit';
+            currentUnit = UNITS.find(u => u.id === unitId);
+            const unitQuestions = QUESTIONS.filter(q => q.unitId === unitId);
+            setupQuiz(shuffleArray(unitQuestions), `4학년 ${currentUnit.semester}학기`, `${currentUnit.number}. ${currentUnit.title}`);
+        }
+
+        function startAllQuiz() {
+            playSound('click');
+            currentQuizMode = 'all';
+            currentUnit = null;
+            // 전체 48문제 중 무작위 10문제 출제
+            const randomTen = shuffleArray(QUESTIONS).slice(0, 10);
+            setupQuiz(randomTen, '전 단원 종합', '4학년 과학 마스터 도전!');
+        }
+
+        function retryWrongQuestions() {
+            playSound('click');
+            const wrongQs = userAnswers.filter(item => !item.isCorrect).map(item => item.question);
+            if (wrongQs.length === 0) return;
+
+            currentQuizMode = 'retry';
+            const label = currentUnit ? `${currentUnit.number}. ${currentUnit.title} (오답 복습)` : '종합 퀴즈 (오답 복습)';
+            setupQuiz(shuffleArray(wrongQs), '오답 노트', label);
+        }
+
+        function restartCurrentQuiz() {
+            playSound('click');
+            if (currentQuizMode === 'unit' && currentUnit) {
+                startUnitQuiz(currentUnit.id);
+            } else {
+                startAllQuiz();
+            }
+        }
+
+        function setupQuiz(questionsList, semesterText, titleText) {
+            activeQuestions = questionsList;
+            currentIndex = 0;
+            score = 0;
+            combo = 0;
+            maxCombo = 0;
+            userAnswers = [];
+            isAnswered = false;
+
+            // 상단 배지 설정
+            document.getElementById('quizSemesterBadge').textContent = semesterText;
+            document.getElementById('quizUnitTitle').textContent = titleText;
+
+            // 화면 전환
+            document.getElementById('homeView').classList.add('hidden');
+            document.getElementById('resultView').classList.add('hidden');
+            document.getElementById('quizView').classList.remove('hidden');
+            document.getElementById('homeBtn').classList.remove('hidden');
+
+            updateStatusUI();
+            renderQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateStatusUI() {
+            const total = activeQuestions.length;
+            const currentNum = currentIndex + 1;
+            const percent = Math.round((currentIndex / total) * 100);
+
+            document.getElementById('currentScore').textContent = score;
+            document.getElementById('progressText').textContent = `${currentNum} / ${total} 문제`;
+            document.getElementById('progressBar').style.width = `${percent}%`;
+
+            const comboBadge = document.getElementById('comboBadge');
+            if (combo >= 2) {
+                document.getElementById('comboCount').textContent = combo;
+                comboBadge.classList.remove('hidden');
+                comboBadge.classList.add('flex');
+            } else {
+                comboBadge.classList.add('hidden');
+                comboBadge.classList.remove('flex');
+            }
+        }
+
+        function renderQuestion() {
+            isAnswered = false;
+            const q = activeQuestions[currentIndex];
+
+            // 피드백 박스 숨기기
+            const feedbackBox = document.getElementById('feedbackBox');
+            feedbackBox.classList.add('hidden');
+
+            // 문제 번호 및 유형 배지
+            document.getElementById('qNumberBadge').textContent = `문제 ${currentIndex + 1}`;
+            const typeBadge = document.getElementById('qTypeBadge');
+            if (q.type === 'ox') {
+                typeBadge.textContent = 'O / X 퀴즈';
+                typeBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-700';
+            } else {
+                typeBadge.textContent = '객관식 4지선다';
+                typeBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-purple-100 text-purple-700';
+            }
+
+            // 질문 텍스트
+            document.getElementById('questionText').textContent = q.question;
+
+            // 선택지 렌더링
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+
+            if (q.type === 'ox') {
+                // O/X 큰 버튼 레이아웃
+                container.className = 'grid grid-cols-2 gap-4 pt-2';
+                const oxStyles = [
+                    { label: 'O', sub: '그렇다', icon: 'fa-o', color: 'text-blue-600 border-blue-200 hover:bg-blue-50' },
+                    { label: 'X', sub: '아니다', icon: 'fa-xmark', color: 'text-rose-600 border-rose-200 hover:bg-rose-50' }
+                ];
+                q.options.forEach((optText, idx) => {
+                    const style = oxStyles[idx];
+                    const btn = document.createElement('button');
+                    btn.id = `opt-btn-${idx}`;
+                    btn.onclick = () => selectAnswer(idx);
+                    btn.className = `btn-3d bg-white border-2 ${style.color} rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-center gap-2 transition-all focus:outline-none`;
+                    btn.innerHTML = `
+                        <i class="fa-solid ${style.icon} text-4xl sm:text-5xl"></i>
+                        <span class="font-jua text-xl sm:text-2xl text-slate-700">${style.sub}</span>
+                    `;
+                    container.appendChild(btn);
+                });
+            } else {
+                // 4지선다 레이아웃
+                container.className = 'grid grid-cols-1 gap-3';
+                const numbers = ['①', '②', '③', '④'];
+                q.options.forEach((optText, idx) => {
+                    const btn = document.createElement('button');
+                    btn.id = `opt-btn-${idx}`;
+                    btn.onclick = () => selectAnswer(idx);
+                    btn.className = 'btn-3d w-full text-left bg-white hover:bg-blue-50/70 border-2 border-slate-200 hover:border-blue-400 rounded-2xl p-4 sm:p-5 flex items-center gap-3.5 transition-all focus:outline-none';
+                    btn.innerHTML = `
+                        <span class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 font-bold flex items-center justify-center shrink-0 text-base sm:text-lg option-num">
+                            ${numbers[idx]}
+                        </span>
+                        <span class="text-base sm:text-lg font-bold text-slate-700 break-keep leading-snug">
+                            ${optText}
+                        </span>
+                    `;
+                    container.appendChild(btn);
+                });
+            }
+        }
+
+        function selectAnswer(selectedIdx) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = activeQuestions[currentIndex];
+            const isCorrect = (selectedIdx === q.answer);
+
+            // 기록 저장
+            userAnswers.push({
+                question: q,
+                selectedIndex: selectedIdx,
+                isCorrect: isCorrect
+            });
+
+            // 점수 및 콤보 계산 (1문제당 기본 10점 + 콤보 보너스)
+            const pointsPerQ = Math.round(100 / activeQuestions.length);
+            if (isCorrect) {
+                playSound('correct');
+                combo++;
+                if (combo > maxCombo) maxCombo = combo;
+                score += pointsPerQ;
+            } else {
+                playSound('wrong');
+                combo = 0;
+            }
+
+            // 모든 버튼 비활성화 및 정답/오답 시각 강조
+            q.options.forEach((_, idx) => {
+                const btn = document.getElementById(`opt-btn-${idx}`);
+                btn.disabled = true;
+
+                if (idx === q.answer) {
+                    // 정답 버튼 초록색 강조
+                    btn.className = btn.className.replace(/bg-white|border-slate-200|border-blue-200|border-rose-200/g, '');
+                    btn.classList.add('bg-emerald-50', 'border-emerald-500', 'ring-2', 'ring-emerald-200');
+                    const numBadge = btn.querySelector('.option-num');
+                    if (numBadge) {
+                        numBadge.classList.replace('bg-slate-100', 'bg-emerald-500');
+                        numBadge.classList.replace('text-slate-700', 'text-white');
+                    }
+                } else if (idx === selectedIdx && !isCorrect) {
+                    // 사용자가 고른 오답 버튼 빨간색 강조 + 흔들림 애니메이션
+                    btn.className = btn.className.replace(/bg-white|border-slate-200|border-blue-200|border-rose-200/g, '');
+                    btn.classList.add('bg-rose-50', 'border-rose-500', 'animate-shake');
+                    const numBadge = btn.querySelector('.option-num');
+                    if (numBadge) {
+                        numBadge.classList.replace('bg-slate-100', 'bg-rose-500');
+                        numBadge.classList.replace('text-slate-700', 'text-white');
+                    }
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            // 상단 점수/콤보 UI 갱신
+            updateStatusUI();
+            // 진행률 바를 현재 문항 완료 상태로 업데이트
+            const completedPercent = Math.round(((currentIndex + 1) / activeQuestions.length) * 100);
+            document.getElementById('progressBar').style.width = `${completedPercent}%`;
+
+            // 피드백 & 해설 박스 표시
+            const feedbackBox = document.getElementById('feedbackBox');
+            const feedbackIcon = document.getElementById('feedbackIcon');
+            const feedbackTitle = document.getElementById('feedbackTitle');
+            const feedbackSub = document.getElementById('feedbackSub');
+
+            if (isCorrect) {
+                feedbackBox.className = 'rounded-2xl p-5 border-2 border-emerald-300 bg-emerald-50/90 space-y-3 animate-pop';
+                feedbackIcon.className = 'w-10 h-10 rounded-full bg-emerald-500 flex items-center justify-center text-white text-xl shrink-0';
+                feedbackIcon.innerHTML = '<i class="fa-solid fa-check"></i>';
+                feedbackTitle.className = 'font-jua text-xl text-emerald-700';
+                feedbackTitle.textContent = combo >= 2 ? `정답입니다! ${combo}연속 정답 중! 🔥` : '정답입니다! 참 잘했어요! 🎉';
+                feedbackSub.className = 'text-xs font-bold text-emerald-600';
+                feedbackSub.textContent = '정확한 과학 원리를 알고 있군요!';
+            } else {
+                feedbackBox.className = 'rounded-2xl p-5 border-2 border-rose-300 bg-rose-50/90 space-y-3 animate-pop';
+                feedbackIcon.className = 'w-10 h-10 rounded-full bg-rose-500 flex items-center justify-center text-white text-xl shrink-0';
+                feedbackIcon.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                feedbackTitle.className = 'font-jua text-xl text-rose-700';
+                feedbackTitle.textContent = '아쉬워요! 다시 한번 살펴볼까요?';
+                feedbackSub.className = 'text-xs font-bold text-rose-600';
+                feedbackSub.textContent = `정답은 "${q.options[q.answer]}" 입니다.`;
+            }
+
+            document.getElementById('explanationText').textContent = q.explanation;
+
+            // 마지막 문제인지 확인 후 다음 버튼 문구 변경
+            const nextBtnText = document.getElementById('nextBtnText');
+            if (currentIndex === activeQuestions.length - 1) {
+                nextBtnText.textContent = '결과 리포트 보기';
+            } else {
+                nextBtnText.textContent = '다음 문제로';
+            }
+
+            feedbackBox.classList.remove('hidden');
+            setTimeout(() => {
+                feedbackBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+        }
+
+        function nextQuestion() {
+            playSound('click');
+            if (currentIndex < activeQuestions.length - 1) {
+                currentIndex++;
+                updateStatusUI();
+                renderQuestion();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                showResults();
+            }
+        }
+
+        /**
+         * ============================================================================
+         * 6. 결과 리포트 및 오답 노트 화면
+         * ============================================================================
+         */
+        function showResults() {
+            playSound('complete');
+
+            document.getElementById('quizView').classList.add('hidden');
+            document.getElementById('resultView').classList.remove('hidden');
+
+            const total = activeQuestions.length;
+            const correctNum = userAnswers.filter(a => a.isCorrect).length;
+            const wrongNum = total - correctNum;
+            // 만점 보정 (100점 만점 기준 환산)
+            const finalPercentScore = Math.round((correctNum / total) * 100);
+
+            const studentName = localStorage.getItem('sci4_student_name') || '꼬마 과학자';
+
+            // 라벨 및 수치 채우기
+            document.getElementById('resultUnitLabel').textContent = document.getElementById('quizUnitTitle').textContent;
+            document.getElementById('finalScore').textContent = finalPercentScore;
+            document.getElementById('correctCount').textContent = correctNum;
+            document.getElementById('totalCount').textContent = total;
+            document.getElementById('maxComboCount').textContent = maxCombo;
+
+            // 성취도 등급 및 격려 메시지
+            const gradeTitle = document.getElementById('resultGradeTitle');
+            const msgEl = document.getElementById('resultMessage');
+            const trophyBox = document.getElementById('resultTrophyBox');
+
+            if (finalPercentScore === 100) {
+                gradeTitle.textContent = `🏆 전설의 노벨 과학자 등급!`;
+                msgEl.textContent = `와우! ${studentName} 대원, 모든 문제를 완벽하게 맞혔어요! 4학년 과학 박사님으로 임명합니다!`;
+                trophyBox.className = 'w-24 h-24 mx-auto bg-gradient-to-tr from-amber-400 to-yellow-300 rounded-full flex items-center justify-center text-white text-5xl shadow-lg animate-bounce-slow';
+            } else if (finalPercentScore >= 80) {
+                gradeTitle.textContent = `🥇 수석 꼬마 과학자 등급!`;
+                msgEl.textContent = `정말 훌륭해요, ${studentName} 대원! 핵심 개념을 아주 잘 이해하고 있네요. 틀린 문제만 살짝 확인해 볼까요?`;
+                trophyBox.className = 'w-24 h-24 mx-auto bg-gradient-to-tr from-blue-500 to-cyan-400 rounded-full flex items-center justify-center text-white text-5xl shadow-lg animate-bounce-slow';
+            } else if (finalPercentScore >= 50) {
+                gradeTitle.textContent = `🥈 성실한 과학 탐험가 등급!`;
+                msgEl.textContent = `좋은 출발이에요, ${studentName} 대원! 아래 해설을 읽어보고 틀린 문제만 다시 풀면 금방 100점을 받을 수 있어요!`;
+                trophyBox.className = 'w-24 h-24 mx-auto bg-gradient-to-tr from-emerald-500 to-teal-400 rounded-full flex items-center justify-center text-white text-5xl shadow-lg';
+            } else {
+                gradeTitle.textContent = `🌱 호기심 가득한 새싹 과학자!`;
+                msgEl.textContent = `괜찮아요, ${studentName} 대원! 실험은 실패하면서 배우는 거랍니다. 해설을 차근차근 읽고 다시 도전해 보자!`;
+                trophyBox.className = 'w-24 h-24 mx-auto bg-gradient-to-tr from-purple-500 to-pink-400 rounded-full flex items-center justify-center text-white text-5xl shadow-lg';
+            }
+
+            // 틀린 문제만 다시 풀기 버튼 제어
+            const retryWrongBtn = document.getElementById('retryWrongBtn');
+            if (wrongNum > 0) {
+                document.getElementById('wrongCountBadge').textContent = wrongNum;
+                retryWrongBtn.classList.remove('hidden');
+                retryWrongBtn.classList.add('flex');
+            } else {
+                retryWrongBtn.classList.add('hidden');
+                retryWrongBtn.classList.remove('flex');
+            }
+
+            // 문제별 풀이 리뷰 목록 생성
+            const reviewList = document.getElementById('reviewList');
+            reviewList.innerHTML = '';
+
+            userAnswers.forEach((item, idx) => {
+                const q = item.question;
+                const card = document.createElement('div');
+                card.className = `p-4 rounded-2xl border-2 ${item.isCorrect ? 'bg-emerald-50/40 border-emerald-200' : 'bg-rose-50/50 border-rose-200'} space-y-2`;
+
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-full ${item.isCorrect ? 'bg-emerald-500' : 'bg-rose-500'} text-white text-xs font-bold flex items-center justify-center shrink-0">
+                                ${item.isCorrect ? '<i class="fa-solid fa-check"></i>' : '<i class="fa-solid fa-xmark"></i>'}
+                            </span>
+                            <span class="font-bold text-slate-800 text-sm sm:text-base break-keep">
+                                ${idx + 1}. ${q.question}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="pl-9 space-y-1 text-xs sm:text-sm">
+                        <p class="${item.isCorrect ? 'text-emerald-700 font-bold' : 'text-rose-600 font-bold'}">
+                            내가 고른 답: ${q.options[item.selectedIndex]}
+                            ${!item.isCorrect ? `<span class="text-emerald-700 ml-2">(정답: ${q.options[q.answer]})</span>` : ''}
+                        </p>
+                        <p class="text-slate-600 bg-white/80 p-2.5 rounded-xl border border-slate-100 break-keep">
+                            💡 ${q.explanation}
+                        </p>
+                    </div>
+                `;
+                reviewList.appendChild(card);
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goHome() {
+            playSound('click');
+            document.getElementById('quizView').classList.add('hidden');
+            document.getElementById('resultView').classList.add('hidden');
+            document.getElementById('homeBtn').classList.add('hidden');
+            document.getElementById('homeView').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
