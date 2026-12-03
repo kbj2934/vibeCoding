@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>초등 4학년 2학기 과학 핵심 정리학습지</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Jua & Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'jua': ['"Jua"', 'sans-serif'],
+                        'sans': ['"Noto Sans KR"', 'sans-serif'],
+                    },
+                    animation: {
+                        'stamp': 'stamp 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+                        'fade-in': 'fadeIn 0.3s ease-out',
+                    },
+                    keyframes: {
+                        stamp: {
+                            '0%': { transform: 'scale(2.5) rotate(-25deg)', opacity: '0' },
+                            '100%': { transform: 'scale(1) rotate(-8deg)', opacity: '1' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(6px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F4F7FB;
+            background-image: linear-gradient(#E2E8F0 1px, transparent 1px), linear-gradient(90deg, #E2E8F0 1px, transparent 1px);
+            background-size: 28px 28px;
+            font-family: 'Noto Sans KR', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .font-jua {
+            font-family: 'Jua', sans-serif;
+        }
+        /* 공책 스프링 및 여백 느낌의 학습지 시트 */
+        .worksheet-sheet {
+            background-color: #FFFFFF;
+            box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+        }
+        /* 형광펜 하이라이트 효과 (개념 정리 모드) */
+        .highlight-mark {
+            background: linear-gradient(transparent 55%, #FEF08A 55%);
+            padding: 0 4px;
+            border-radius: 3px;
+            font-weight: 800;
+            color: #1E293B;
+        }
+        /* 빈칸 채우기 버튼 스타일 (빈칸 모드) */
+        .blank-chip {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 72px;
+            padding: 2px 10px;
+            margin: 2px 2px;
+            border-radius: 8px;
+            font-weight: 800;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            vertical-align: baseline;
+        }
+        .blank-hidden {
+            background-color: #EFF6FF;
+            border: 2px dashed #3B82F6;
+            color: transparent;
+            user-select: none;
+            position: relative;
+        }
+        .blank-hidden::after {
+            content: '?';
+            position: absolute;
+            color: #3B82F6;
+            font-size: 0.9em;
+            font-weight: 900;
+        }
+        .blank-hidden:hover {
+            background-color: #DBEAFE;
+            transform: scale(1.03);
+        }
+        .blank-revealed {
+            background-color: #DCFCE7;
+            border: 2px solid #22C55E;
+            color: #15803D;
+        }
+
+        /* ==================== 인쇄(프린트) 전용 A4 학습지 스타일 ==================== */
+        @media print {
+            body {
+                background: #FFFFFF !important;
+                background-image: none !important;
+                color: #000000 !important;
+                font-size: 10.5pt;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .worksheet-sheet {
+                box-shadow: none !important;
+                border: 2px solid #334155 !important;
+                border-radius: 12px !important;
+                padding: 16px 20px !important;
+                margin-bottom: 18px !important;
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+            .unit-block {
+                page-break-after: always;
+                break-after: page;
+            }
+            .unit-block:last-child {
+                page-break-after: auto;
+                break-after: auto;
+            }
+            /* 인쇄 시 빈칸 상태면 손으로 쓸 수 있는 깔끔한 네모칸으로 출력 */
+            .blank-hidden {
+                background-color: #FFFFFF !important;
+                border: 1.5px solid #475569 !important;
+                color: transparent !important;
+                min-width: 85px !important;
+                height: 24px !important;
+            }
+            .blank-hidden::after {
+                content: '' !important;
+            }
+            .blank-revealed {
+                background-color: #F1F5F9 !important;
+                border: 1.5px solid #64748B !important;
+                color: #0F172A !important;
+            }
+            .highlight-mark {
+                background: none !important;
+                border-bottom: 2px solid #64748B !important;
+                border-radius: 0 !important;
+            }
+            main {
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+    <!-- 상단 네비게이션 및 컨트롤 바 (인쇄 시 숨김) -->
+    <header class="no-print bg-white/95 backdrop-blur-md border-b-2 border-indigo-100 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- 로고 및 제목 -->
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 to-sky-400 text-white flex items-center justify-center text-xl shadow-md">
+                    <i class="fa-solid fa-book-open-reader"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-jua text-xl sm:text-2xl text-indigo-700 leading-none">4학년 2학기 과학 정리학습지</h1>
+                        <span class="hidden sm:inline-block text-[11px] font-bold bg-indigo-50 text-indigo-600 px-2 py-0.5 rounded-full border border-indigo-200">
+                            천재교과서 · 2022 개정
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-0.5">핵심 개념 요약 + 빈칸 채우기 + 미니 OX 확인 학습</p>
+                </div>
+            </div>
+
+            <!-- 우측 도구 버튼: 학습 진행률, 효과음, 인쇄 -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- 스탬프 진행률 요약 -->
+                <div class="bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-2 text-xs sm:text-sm font-bold text-amber-800">
+                    <i class="fa-solid fa-stamp text-amber-500"></i>
+                    <span>완료 스탬프: <strong id="completedUnitsCount">0</strong> / 4</span>
+                </div>
+
+                <!-- 효과음 토글 -->
+                <button id="soundToggleBtn" onclick="toggleSound()" title="효과음 켜기/끄기"
+                    class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition-colors">
+                    <i id="soundIcon" class="fa-solid fa-volume-high"></i>
+                </button>
+
+                <!-- A4 학습지 인쇄 버튼 -->
+                <button onclick="printWorksheet()"
+                    class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-sm transition-colors">
+                    <i class="fa-solid fa-print"></i>
+                    <span>학습지 인쇄</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 단원 선택 탭 & 학습 모드 전환 서브 바 -->
+        <div class="bg-slate-50/90 border-t border-slate-200/80">
+            <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+                <!-- 단원 탭 버튼 그룹 -->
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
+                    <button onclick="selectUnitTab('all')" id="tab-all"
+                        class="unit-tab shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm transition-all">
+                        📚 전체 한눈에 보기
+                    </button>
+                    <button onclick="selectUnitTab('4-2-1')" id="tab-4-2-1"
+                        class="unit-tab shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-600 hover:bg-indigo-50 border border-slate-200 transition-all">
+                        1. 밤하늘 관찰
+                    </button>
+                    <button onclick="selectUnitTab('4-2-2')" id="tab-4-2-2"
+                        class="unit-tab shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-600 hover:bg-emerald-50 border border-slate-200 transition-all">
+                        2. 생물과 환경
+                    </button>
+                    <button onclick="selectUnitTab('4-2-3')" id="tab-4-2-3"
+                        class="unit-tab shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-600 hover:bg-sky-50 border border-slate-200 transition-all">
+                        3. 여러 가지 기체
+                    </button>
+                    <button onclick="selectUnitTab('4-2-4')" id="tab-4-2-4"
+                        class="unit-tab shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-600 hover:bg-teal-50 border border-slate-200 transition-all">
+                        4. 기후변화와 우리 생활
+                    </button>
+                </div>
+
+                <!-- 듀얼 학습 모드 전환 및 빈칸 일괄 제어 -->
+                <div class="flex items-center justify-between sm:justify-end gap-2">
+                    <div class="inline-flex bg-slate-200/80 p-1 rounded-xl">
+                        <button onclick="setLearningMode('note')" id="modeNoteBtn"
+                            class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm flex items-center gap-1.5 transition-all">
+                            <i class="fa-solid fa-highlighter text-amber-500"></i>
+                            <span>개념 정리 노트</span>
+                        </button>
+                        <button onclick="setLearningMode('blank')" id="modeBlankBtn"
+                            class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition-all">
+                            <i class="fa-solid fa-pen-to-square text-blue-500"></i>
+                            <span>빈칸 채우기 모드</span>
+                        </button>
+                    </div>
+
+                    <!-- 빈칸 모드일 때만 나타나는 전체 가리기/보이기 버튼 -->
+                    <div id="blankBatchControls" class="hidden items-center gap-1.5">
+                        <button onclick="toggleAllBlanks(false)" title="모든 빈칸 다시 숨기기"
+                            class="px-2.5 py-1.5 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-700 text-xs font-bold transition-colors">
+                            <i class="fa-solid fa-eye-slash mr-1"></i>전체 가리기
+                        </button>
+                        <button onclick="toggleAllBlanks(true)" title="모든 빈칸 정답 확인하기"
+                            class="px-2.5 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-700 text-xs font-bold transition-colors">
+                            <i class="fa-solid fa-eye mr-1"></i>정답 보기
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 학습지 영역 -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 space-y-8">
+
+        <!-- 상단 안내 배너 (화면용 - 인쇄 시 숨김) -->
+        <div id="guideBanner" class="no-print bg-white rounded-2xl p-4 sm:p-5 border border-indigo-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start sm:items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg shrink-0">
+                    <i class="fa-solid fa-lightbulb"></i>
+                </div>
+                <div class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    <p class="font-bold text-slate-800" id="guideTitle">📖 현재 [개념 정리 노트 모드]로 보고 있어요!</p>
+                    <p id="guideDesc">노란색 형광펜으로 표시된 핵심 용어를 중심으로 읽은 뒤, <strong>[빈칸 채우기 모드]</strong>로 전환해 스스로 기억해 보세요.</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <input type="text" id="studentNameInput" maxlength="10" placeholder="학생 이름 입력"
+                    oninput="updatePrintName(this.value)"
+                    class="w-32 sm:w-36 px-3 py-1.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-400">
+            </div>
+        </div>
+
+        <!-- 학습지 본문 컨테이너 (자바스크립트로 단원별 시트 렌더링) -->
+        <div id="worksheetContainer" class="space-y-10">
+            <!-- 단원별 정리학습지가 여기에 생성됩니다 -->
+        </div>
+
+    </main>
+
+    <!-- 하단 푸터 (인쇄 시 숨김) -->
+    <footer class="no-print text-center py-6 text-xs text-slate-400">
+        <p>초등학교 4학년 2학기 과학 (2022 개정 교육과정 · 천재교과서 단원 구성 기준 정리학습지)</p>
+    </footer>
+
+    <!-- 커스텀 알림 토스트 (alert 대체용) -->
+    <div id="toastMessage" class="no-print fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-800 text-white px-5 py-3 rounded-full text-sm font-bold shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-50 flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toastText">알림 메시지</span>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * 1. 사운드 효과 매니저 (Web Audio API 활용)
+         * ============================================================================
+         */
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                if (type === 'pop') {
+                    // 빈칸 열기 톡! 소리
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(780, now + 0.08);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.09);
+                } else if (type === 'correct') {
+                    // OX 정답 딩동
+                    [587.33, 880].forEach((freq, i) => {
+                        const o = audioCtx.createOscillator();
+                        const g = audioCtx.createGain();
+                        o.type = 'sine';
+                        o.frequency.setValueAtTime(freq, now + i * 0.08);
+                        g.gain.setValueAtTime(0.12, now + i * 0.08);
+                        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.25);
+                        o.connect(g);
+                        g.connect(audioCtx.destination);
+                        o.start(now + i * 0.08);
+                        o.stop(now + i * 0.08 + 0.25);
+                    });
+                } else if (type === 'wrong') {
+                    // OX 오답 알림
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(200, now);
+                    osc.frequency.linearRampToValueAtTime(150, now + 0.25);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.28);
+                } else if (type === 'stamp') {
+                    // 학습 완료 스탬프 쾅! 소리
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(160, now);
+                    osc.frequency.exponentialRampToValueAtTime(55, now + 0.18);
+                    gain.gain.setValueAtTime(0.25, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.22);
+                }
+            } catch (e) {
+                console.warn('Audio skipped:', e);
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('soundIcon');
+            if (soundEnabled) {
+                icon.className = 'fa-solid fa-volume-high';
+                playSound('pop');
+                showToast('효과음이 켜졌습니다 🔊');
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-slate-400';
+                showToast('효과음이 꺼졌습니다 🔇');
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastMessage');
+            document.getElementById('toastText').textContent = msg;
+            toast.classList.remove('opacity-0');
+            setTimeout(() => toast.classList.add('opacity-0'), 2200);
+        }
+
+        /**
+         * ============================================================================
+         * 2. 초등 4학년 2학기 과학 (2022 개정 · 천재교과서) 전 단원 정리학습지 데이터
+         *    - 문장 내 [[키워드]] 표시는 '개념 정리 모드'에서 형광펜으로,
+         *      '빈칸 채우기 모드'에서는 클릭 가능한 빈칸으로 자동 변환됩니다.
+         * ============================================================================
+         */
+        const WORKSHEET_UNITS = [
+            {
+                id: '4-2-1',
+                number: '1단원',
+                title: '밤하늘 관찰',
+                subtitle: '달의 모양 변화와 표면, 태양계 행성, 별자리와 북극성 찾기',
+                themeColor: 'indigo',
+                headerGradient: 'from-indigo-600 to-purple-600',
+                badgeBg: 'bg-indigo-100 text-indigo-700',
+                borderColor: 'border-indigo-200',
+                icon: 'fa-moon',
+                sections: [
+                    {
+                        heading: '1. 달의 표면과 여러 가지 모양 변화',
+                        icon: 'fa-circle-half-stroke',
+                        points: [
+                            '달의 표면: 둥근 공 모양이며, 움푹 파인 [[운석 구덩이]]와 어둡고 평평한 달의 바다, 밝고 높은 지대가 있습니다.',
+                            '달에는 [[물]]과 [[공기]]가 없어 비나 바람이 불지 않고, 낮과 밤의 온도 차이가 매우 큽니다.',
+                            '달의 모양 변화(음력 기준): [[초승달]](음력 2~3일) → 오른쪽 반달인 [[상현달]](음력 7~8일) → 둥근 [[보름달]](음력 15일) → 왼쪽 반달인 [[하현달]](음력 22~23일) → [[그믐달]](음력 27~28일) 순서로 변합니다.',
+                            '여러 날 동안 같은 시각에 달을 관찰하면 달의 모양이 변하고, 위치도 [[서쪽]]에서 [[동쪽]]으로 매일 조금씩 옮겨 갑니다.'
+                        ],
+                        visualTable: {
+                            title: '🌓 한눈에 보는 음력 달의 모양 변화',
+                            headers: ['초승달 (2~3일)', '상현달 (7~8일)', '보름달 (15일)', '하현달 (22~23일)', '그믐달 (27~28일)'],
+                            cells: [
+                                '🌒 오른쪽 끝이 가느다란 눈썹 모양',
+                                '🌓 오른쪽 절반이 밝은 반달 모양',
+                                '🌕 전체가 둥글고 환하게 빛나는 모양',
+                                '🌗 왼쪽 절반이 밝은 반달 모양',
+                                '🌘 왼쪽 끝이 가느다란 눈썹 모양'
+                            ]
+                        }
+                    },
+                    {
+                        heading: '2. 태양계와 태양계 행성의 특징',
+                        icon: 'fa-sun',
+                        points: [
+                            '[[태양계]]: 태양과 태양의 영향을 받는 천체들(행성, 위성, 소행성, 혜성 등)이 이루는 가족입니다.',
+                            '태양은 스스로 빛을 내는 [[별(항성)]]이고, 행성은 스스로 빛을 내지 못하고 [[태양 빛]]을 반사하여 빛납니다.',
+                            '태양에서 가까운 순서: [[수성]] → [[금성]] → 지구 → [[화성]] → [[목성]] → [[토성]] → 천왕성 → 해왕성 (총 8개)',
+                            '주요 행성 특징: 크기가 가장 작은 행성은 [[수성]], 가장 크고 가로줄 무늬가 있는 행성은 [[목성]], 얼음과 암석 조각으로 된 뚜렷한 고리를 가진 행성은 [[토성]], 붉은색을 띠며 극관이 있는 행성은 [[화성]]입니다.'
+                        ]
+                    },
+                    {
+                        heading: '3. 별자리와 북극성 찾기',
+                        icon: 'fa-star',
+                        points: [
+                            '[[별자리]]: 밤하늘의 밝은 별들을 선으로 이어 동물이나 사물, 신화 속 인물 등의 이름을 붙인 것입니다.',
+                            '[[북극성]]은 항상 정북쪽 하늘에 있어 방향을 찾는 길잡이가 됩니다.',
+                            '북극성 찾는 방법: 국자 모양의 [[북두칠성]](큰곰자리) 국자 끝 두 별 간격의 5배만큼 연장하거나, W자 모양의 [[카시오페이아자리]]를 이용합니다.'
+                        ]
+                    }
+                ],
+                oxChecks: [
+                    { q: '달에는 공기와 물이 있어서 구름이 끼고 비가 내린다.', a: false, exp: '달에는 물과 공기가 전혀 없어 날씨 변화가 일어나지 않아요.' },
+                    { q: '음력 15일경에는 둥글고 밝은 보름달을 볼 수 있다.', a: true, exp: '맞아요! 음력 15일경에는 태양-지구-달 순서로 놓여 둥근 보름달이 보입니다.' },
+                    { q: '목성과 토성은 스스로 빛을 내기 때문에 밤하늘에서 밝게 보인다.', a: false, exp: '행성은 스스로 빛을 내지 못하고 태양 빛을 반사해서 보입니다.' }
+                ]
+            },
+            {
+                id: '4-2-2',
+                number: '2단원',
+                title: '생물과 환경',
+                subtitle: '생태계의 구성 요소, 먹이사슬과 먹이그물, 생태계 평형과 환경 적응',
+                themeColor: 'emerald',
+                headerGradient: 'from-emerald-600 to-green-500',
+                badgeBg: 'bg-emerald-100 text-emerald-700',
+                borderColor: 'border-emerald-200',
+                icon: 'fa-seedling',
+                sections: [
+                    {
+                        heading: '1. 생태계의 구성 요소와 역할',
+                        icon: 'fa-leaf',
+                        points: [
+                            '[[생태계]]: 어떤 장소에서 살아가는 생물과 그 생물을 둘러싼 환경이 서로 영향을 주고받으며 이루는 전체입니다.',
+                            '[[비생물적 요소]]: 생물을 둘러싼 살아 있지 않은 환경으로 [[햇빛]], [[물]], 공기, 온도, 흙 등이 있습니다.',
+                            '[[생물적 요소]]는 양분을 얻는 방법에 따라 세 가지로 나뉩니다.',
+                            '① [[생산자]]: 햇빛을 이용해 스스로 양분을 만드는 생물 (예: 소나무, 벼, 민들레 등 식물)',
+                            '② [[소비자]]: 다른 생물을 먹어서 양분을 얻는 생물 (예: 메뚜기, 토끼, 개구리, 뱀, 매 등 동물)',
+                            '③ [[분해자]]: 죽은 생물이나 배설물을 분해하여 양분을 얻고 자연으로 돌려보내는 생물 (예: [[버섯]], [[곰팡이]], [[세균]])'
+                        ]
+                    },
+                    {
+                        heading: '2. 먹이사슬, 먹이그물과 생태계 평형',
+                        icon: 'fa-diagram-project',
+                        points: [
+                            '[[먹이사슬]]: 생물 사이의 먹고 먹히는 관계가 사슬처럼 한 줄로 연결된 것입니다. (예: 벼 → 메뚜기 → 개구리 → 뱀)',
+                            '[[먹이그물]]: 자연에서 여러 개의 먹이사슬이 서로 얽혀 그물처럼 복잡하게 연결된 것입니다.',
+                            '[[생태계 평형]]: 생태계를 이루는 생물의 종류와 수가 급격히 변하지 않고 일정하게 유지되는 상태입니다. 먹이그물이 복잡할수록 생태계 평형이 잘 유지됩니다.'
+                        ]
+                    },
+                    {
+                        heading: '3. 환경에 대한 생물의 적응과 환경 오염의 영향',
+                        icon: 'fa-frog',
+                        points: [
+                            '생물의 적응: [[선인장]]은 물이 부족한 사막에서 수분 증발을 줄이기 위해 잎이 가시 모양으로 변했고, [[개구리]]는 추운 겨울이 되면 땅속에서 겨울잠을 잡니다.',
+                            '환경 오염이나 무분별한 개발, 기후 변화로 서식지가 파괴되면 먹이사슬이 끊어져 [[생태계 평형]]이 깨집니다.'
+                        ]
+                    }
+                ],
+                oxChecks: [
+                    { q: '햇빛, 물, 온도, 흙은 생태계의 비생물적 요소에 해당한다.', a: true, exp: '살아 있지 않지만 생물의 삶에 큰 영향을 주는 환경 요소를 비생물적 요소라고 해요.' },
+                    { q: '버섯과 곰팡이는 햇빛을 받아 스스로 양분을 만드는 생산자이다.', a: false, exp: '버섯과 곰팡이는 죽은 생물이나 배설물을 분해하여 양분을 얻는 "분해자"입니다.' },
+                    { q: '먹이그물이 복잡하게 얽혀 있을수록 한 생물이 사라져도 생태계 평형이 쉽게 유지된다.', a: true, exp: '다른 먹이를 대신 먹을 수 있기 때문에 먹이그물이 복잡할수록 생태계가 안정적이에요.' }
+                ]
+            },
+            {
+                id: '4-2-3',
+                number: '3단원',
+                title: '여러 가지 기체',
+                subtitle: '산소와 이산화 탄소의 성질, 기체의 무게와 온·압력에 따른 부피 변화',
+                themeColor: 'sky',
+                headerGradient: 'from-sky-500 to-blue-600',
+                badgeBg: 'bg-sky-100 text-sky-700',
+                borderColor: 'border-sky-200',
+                icon: 'fa-wind',
+                sections: [
+                    {
+                        heading: '1. 산소와 이산화 탄소의 성질 비교',
+                        icon: 'fa-flask-vial',
+                        points: [
+                            '[[산소]]의 성질: 색깔과 냄새가 없으며, 다른 물질이 잘 [[타는 것]]을 돕습니다. 또한 사람과 동물이 [[숨을 쉴 때]] 꼭 필요합니다.',
+                            '[[이산화 탄소]]의 성질: 색깔과 냄새가 없으며, 공기보다 무겁고 다른 물질이 타는 것을 막아 [[불을 끄는 성질]]이 있습니다.',
+                            '이산화 탄소 확인 실험: 투명한 [[석회수]]에 이산화 탄소를 넣고 흔들면 석회수가 [[뿌옇게]] 흐려집니다.',
+                            '기체의 이용: 산소는 잠수부 공기통, 병원 산소 호흡기에 이용되고, 이산화 탄소는 [[소화기]], 탄산음료, 드라이아이스 등에 이용됩니다.'
+                        ],
+                        visualTable: {
+                            title: '🧪 산소 vs 이산화 탄소 한눈에 비교하기',
+                            headers: ['구분', '색깔과 냄새', '향불을 넣었을 때', '석회수 반응', '주요 이용 예'],
+                            cells: [
+                                '💨 산소: 색깔·냄새 없음 | 불꽃이 더 밝고 잘 탐 | 변화 없음 | 산소 호흡기, 용접',
+                                '🧯 이산화 탄소: 색깔·냄새 없음 | 향불이 꺼짐 | 뿌옇게 흐려짐 | 소화기, 탄산음료'
+                            ]
+                        }
+                    },
+                    {
+                        heading: '2. 기체의 무게와 압력·온도에 따른 부피 변화',
+                        icon: 'fa-temperature-half',
+                        points: [
+                            '기체의 [[무게]]: 눈에 보이지 않지만 기체도 무게가 있습니다. 양팔저울의 한쪽 풍선에 공기를 더 불어 넣으면 공기를 더 넣은 쪽으로 저울이 기웁니다.',
+                            '[[압력]]에 따른 기체의 부피 변화: 입구를 막은 주사기의 피스톤을 누르면(압력이 커지면) 공기 입자 사이 거리가 가까워져 부피가 [[줄어듭니다]]. 힘을 빼면 원래 부피로 돌아옵니다.',
+                            '[[온도]]에 따른 기체의 부피 변화: 기체는 온도가 높아지면 부피가 [[커지고]](팽창), 온도가 낮아지면 부피가 [[작아집니다]](수축). (예: 찌그러진 탁구공을 뜨거운 물에 넣으면 다시 둥글게 펴짐)'
+                        ]
+                    }
+                ],
+                oxChecks: [
+                    { q: '이산화 탄소는 다른 물질이 잘 타도록 도와주는 성질이 있다.', a: false, exp: '다른 물질이 타는 것을 돕는 기체는 산소이고, 이산화 탄소는 불을 끄는 성질이 있어요.' },
+                    { q: '공기는 눈에 보이지 않지만 무게를 가지고 있다.', a: true, exp: '풍선에 공기를 불어 넣으면 넣기 전보다 무게가 늘어나는 실험으로 확인할 수 있어요.' },
+                    { q: '기체는 온도가 높아지면 부피가 커지고, 압력을 세게 가하면 부피가 작아진다.', a: true, exp: '정확합니다! 온도와 압력에 따라 부피가 크게 변하는 것은 기체만의 중요한 특징이에요.' }
+                ]
+            },
+            {
+                id: '4-2-4',
+                number: '4단원',
+                title: '기후변화와 우리 생활',
+                subtitle: '날씨와 기후, 지구 온난화의 원인과 현상, 탄소 중립 실천 방법',
+                themeColor: 'teal',
+                headerGradient: 'from-teal-600 to-cyan-600',
+                badgeBg: 'bg-teal-100 text-teal-700',
+                borderColor: 'border-teal-200',
+                icon: 'fa-earth-asia',
+                sections: [
+                    {
+                        heading: '1. 날씨와 기후, 그리고 지구 온난화',
+                        icon: 'fa-cloud-sun-rain',
+                        points: [
+                            '[[날씨]]는 하루 또는 며칠 동안 나타나는 짧은 기간의 대기 상태이고, [[기후]]는 여러 해(보통 30년 이상) 동안 한 지역에 나타나는 평균적인 날씨 경향입니다.',
+                            '[[지구 온난화]]: 공기 중의 이산화 탄소 같은 [[온실가스]]가 너무 많아져 지구의 평균 기온이 점점 높아지는 현상입니다.',
+                            '주요 원인: 석탄·석유·천연가스 같은 [[화석 연료]]의 사용 증가, 무분별한 삼림 벌채, 쓰레기 증가 등이 있습니다.'
+                        ]
+                    },
+                    {
+                        heading: '2. 기후변화로 나타나는 현상과 문제점',
+                        icon: 'fa-triangle-exclamation',
+                        points: [
+                            '북극과 남극의 빙하가 녹고 바닷물이 따뜻해져 부피가 늘어나면서 [[해수면]]이 상승하여 낮은 섬이나 해안 도시가 물에 잠길 위험이 커집니다.',
+                            '기록적인 [[폭염]], 가뭄, 홍수, 초대형 태풍, 산불 같은 [[이상 기후]]가 자주 발생합니다.',
+                            '동식물의 서식지가 줄어들어 북극곰이나 산호초 같은 생물이 [[멸종 위기]]에 처합니다.'
+                        ]
+                    },
+                    {
+                        heading: '3. 기후변화 대응을 위한 탄소 중립과 우리의 실천',
+                        icon: 'fa-hand-holding-heart',
+                        points: [
+                            '[[탄소 중립]]: 배출하는 이산화 탄소의 양과 흡수하는 이산화 탄소의 양을 같게 만들어 실질적인 탄소 배출량을 [["0"]]으로 만드는 노력입니다.',
+                            '에너지 전환: 화석 연료 대신 온실가스를 배출하지 않는 태양광, 풍력, 수력 같은 [[신재생 에너지]] 이용을 늘립니다.',
+                            '우리의 생활 속 실천: ① 가까운 거리는 걷거나 [[자전거]]·대중교통 이용하기 ② 안 쓰는 전자제품 [[플러그]] 뽑기 ③ 일회용품 대신 [[다회용기(텀블러)]] 사용하기 ④ 올바른 분리배출과 자원 [[재활용]]하기'
+                        ]
+                    }
+                ],
+                oxChecks: [
+                    { q: '화석 연료 사용이 늘어나면서 온실가스가 증가해 지구의 평균 기온이 높아지고 있다.', a: true, exp: '맞아요! 이것을 지구 온난화라고 하며 기후변화의 가장 큰 원인입니다.' },
+                    { q: '탄소 중립은 이산화 탄소를 전혀 사용하지 않고 생활하는 것만을 뜻한다.', a: false, exp: '배출량을 최대한 줄이고, 불가피하게 배출된 양만큼 나무 심기 등으로 흡수해 순배출량을 "0"으로 만드는 것이 탄소 중립이에요.' },
+                    { q: '일회용품 사용을 줄이고 올바르게 분리배출하는 것도 기후변화를 막는 실천 방법이다.', a: true, exp: '자원을 아끼고 재활용하면 물건을 만들고 폐기할 때 나오는 온실가스를 크게 줄일 수 있어요!' }
+                ]
+            }
+        ];
+
+        /**
+         * ============================================================================
+         * 3. 상태 관리 변수
+         * ============================================================================
+         */
+        let currentTab = 'all';         // 'all' | '4-2-1' | '4-2-2' | '4-2-3' | '4-2-4'
+        let learningMode = 'note';      // 'note' (개념 정리 노트) | 'blank' (빈칸 채우기 모드)
+        let revealedBlanks = new Set(); // 빈칸 모드에서 사용자가 클릭해 정답을 연 빈칸 ID 집합
+        let completedUnits = new Set(); // 완료 스탬프를 찍은 단원 ID 집합
+        let oxSolvedState = {};         // { '4-2-1-0': true/false } OX 확인 문제 풀이 결과
+
+        /**
+         * ============================================================================
+         * 4. 초기화 및 상태 저장/복원
+         * ============================================================================
+         */
+        window.onload = function () {
+            // 로컬 스토리지에서 완료 스탬프 및 이름 불러오기
+            try {
+                const savedStamps = JSON.parse(localStorage.getItem('sci4_2_stamps') || '[]');
+                savedStamps.forEach(id => completedUnits.add(id));
+
+                const savedName = localStorage.getItem('sci4_2_student_name') || '';
+                if (savedName) {
+                    document.getElementById('studentNameInput').value = savedName;
+                }
+            } catch (e) {
+                console.warn('Storage read error:', e);
+            }
+
+            updateStampCounter();
+            renderWorksheets();
+        };
+
+        function updatePrintName(val) {
+            const trimmed = val.trim();
+            localStorage.setItem('sci4_2_student_name', trimmed);
+            document.querySelectorAll('.print-student-name').forEach(el => {
+                el.textContent = trimmed ? trimmed : '________________';
+            });
+        }
+
+        function updateStampCounter() {
+            document.getElementById('completedUnitsCount').textContent = completedUnits.size;
+        }
+
+        /**
+         * ============================================================================
+         * 5. 탭 전환 및 듀얼 학습 모드 제어
+         * ============================================================================
+         */
+        function selectUnitTab(tabId) {
+            playSound('pop');
+            currentTab = tabId;
+
+            // 탭 버튼 활성 스타일 업데이트
+            document.querySelectorAll('.unit-tab').forEach(btn => {
+                btn.className = 'unit-tab shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition-all';
+            });
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            activeBtn.className = 'unit-tab shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm transition-all';
+
+            renderWorksheets();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function setLearningMode(mode) {
+            playSound('pop');
+            learningMode = mode;
+
+            const noteBtn = document.getElementById('modeNoteBtn');
+            const blankBtn = document.getElementById('modeBlankBtn');
+            const batchCtrl = document.getElementById('blankBatchControls');
+            const guideTitle = document.getElementById('guideTitle');
+            const guideDesc = document.getElementById('guideDesc');
+
+            if (mode === 'note') {
+                noteBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm flex items-center gap-1.5 transition-all';
+                blankBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition-all';
+                batchCtrl.classList.add('hidden');
+                batchCtrl.classList.remove('flex');
+
+                guideTitle.textContent = '📖 현재 [개념 정리 노트 모드]로 보고 있어요!';
+                guideDesc.innerHTML = '노란색 형광펜으로 표시된 핵심 용어를 중심으로 읽은 뒤, <strong>[빈칸 채우기 모드]</strong>로 전환해 스스로 기억해 보세요.';
+            } else {
+                blankBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-blue-700 shadow-sm flex items-center gap-1.5 transition-all';
+                noteBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition-all';
+                batchCtrl.classList.remove('hidden');
+                batchCtrl.classList.add('flex');
+
+                guideTitle.textContent = '✏️ 현재 [빈칸 채우기 워크시트 모드]입니다!';
+                guideDesc.innerHTML = '파란색 <strong>[ ? ]</strong> 빈칸을 누르면 정답이 열립니다. 빈칸 상태 그대로 <strong>[학습지 인쇄]</strong>를 누르면 종이 학습지로 출력돼요!';
+            }
+
+            renderWorksheets();
+        }
+
+        function toggleSingleBlank(blankId) {
+            if (learningMode !== 'blank') return;
+            playSound('pop');
+
+            if (revealedBlanks.has(blankId)) {
+                revealedBlanks.delete(blankId);
+            } else {
+                revealedBlanks.add(blankId);
+            }
+            renderWorksheets();
+        }
+
+        function toggleAllBlanks(reveal) {
+            playSound('pop');
+            if (!reveal) {
+                revealedBlanks.clear();
+                showToast('모든 빈칸을 다시 가렸습니다 🙈');
+            } else {
+                // 현재 화면에 보이는 모든 빈칸 ID 수집
+                document.querySelectorAll('[data-blank-id]').forEach(el => {
+                    revealedBlanks.add(el.getAttribute('data-blank-id'));
+                });
+                showToast('모든 빈칸의 정답을 표시했습니다 👀');
+            }
+            renderWorksheets();
+        }
+
+        function printWorksheet() {
+            playSound('pop');
+            window.print();
+        }
+
+        /**
+         * ============================================================================
+         * 6. 문장 내 [[핵심용어]] 파싱 및 렌더링 엔진
+         * ============================================================================
+         */
+        function formatContentText(rawText, unitId, secIdx, ptIdx) {
+            let keywordCounter = 0;
+            return rawText.replace(/\[\[(.*?)\]\]/g, (match, keyword) => {
+                const blankId = `${unitId}-s${secIdx}-p${ptIdx}-k${keywordCounter++}`;
+                if (learningMode === 'note') {
+                    return `<span class="highlight-mark">${keyword}</span>`;
+                } else {
+                    const isRevealed = revealedBlanks.has(blankId);
+                    const stateClass = isRevealed ? 'blank-revealed' : 'blank-hidden';
+                    return `<button type="button" data-blank-id="${blankId}" onclick="toggleSingleBlank('${blankId}')" class="blank-chip ${stateClass}" title="클릭하여 정답 확인/숨기기">${keyword}</button>`;
+                }
+            });
+        }
+
+        /**
+         * ============================================================================
+         * 7. 학습지 시트 동적 렌더링
+         * ============================================================================
+         */
+        function renderWorksheets() {
+            const container = document.getElementById('worksheetContainer');
+            container.innerHTML = '';
+
+            const studentName = (document.getElementById('studentNameInput')?.value || '').trim();
+            const displayStudentName = studentName ? studentName : '________________';
+
+            const targetUnits = currentTab === 'all'
+                ? WORKSHEET_UNITS
+                : WORKSHEET_UNITS.filter(u => u.id === currentTab);
+
+            targetUnits.forEach(unit => {
+                const isCompleted = completedUnits.has(unit.id);
+
+                const unitWrapper = document.createElement('article');
+                unitWrapper.className = 'unit-block worksheet-sheet rounded-3xl p-6 sm:p-8 border-2 border-slate-200/90 relative overflow-hidden animate-fade-in';
+
+                // 1) 학습지 상단 헤더 (인쇄용 이름/날짜 칸 + 단원 배지)
+                let html = `
+                    <!-- 상단 학교/이름 기재란 (인쇄 시 특히 유용하며 화면에서도 학습지 느낌 제공) -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b-2 border-dashed border-slate-200 text-xs sm:text-sm text-slate-600">
+                        <div class="flex items-center gap-2 font-bold">
+                            <span class="px-2.5 py-1 rounded-lg ${unit.badgeBg}">초등학교 4학년 2학기 과학 (천재)</span>
+                            <span class="hidden sm:inline text-slate-400">|</span>
+                            <span class="hidden sm:inline text-slate-500">핵심 개념 정리학습지</span>
+                        </div>
+                        <div class="flex items-center gap-3 font-bold text-slate-700">
+                            <span>4학년 ____반 ____번</span>
+                            <span>이름: <span class="print-student-name underline decoration-slate-400 underline-offset-4 text-indigo-700">${displayStudentName}</span></span>
+                        </div>
+                    </div>
+
+                    <!-- 단원 타이틀 배너 -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 bg-slate-50 rounded-2xl p-4 sm:p-5 border ${unit.borderColor}">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${unit.headerGradient} text-white flex items-center justify-center text-2xl shrink-0 shadow-md">
+                                <i class="fa-solid ${unit.icon}"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">${unit.number} 핵심 요약</span>
+                                <h2 class="font-jua text-2xl sm:text-3xl text-slate-800">${unit.title}</h2>
+                                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">${unit.subtitle}</p>
+                            </div>
+                        </div>
+
+                        <!-- 학습 완료 스탬프 영역 -->
+                        <div class="flex items-center justify-end gap-3">
+                            ${isCompleted ? `
+                                <div class="animate-stamp border-4 border-rose-500 text-rose-600 rounded-full px-4 py-1.5 font-jua text-base sm:text-lg tracking-wide bg-rose-50/90 shadow-sm select-none">
+                                    🌟 참 잘했어요!
+                                </div>
+                            ` : ''}
+                            <button onclick="toggleUnitComplete('${unit.id}')"
+                                class="no-print px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all shadow-sm ${
+                                    isCompleted
+                                        ? 'bg-slate-200 hover:bg-slate-300 text-slate-700'
+                                        : 'bg-amber-400 hover:bg-amber-500 text-slate-900'
+                                }">
+                                <i class="fa-solid ${isCompleted ? 'fa-rotate-left' : 'fa-stamp'}"></i>
+                                <span>${isCompleted ? '완료 취소' : '학습 완료 도장 찍기'}</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                // 2) 단원별 소주제 핵심 정리 섹션들
+                html += `<div class="space-y-6">`;
+                unit.sections.forEach((sec, secIdx) => {
+                    html += `
+                        <section class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 space-y-3">
+                            <h3 class="font-jua text-lg sm:text-xl text-slate-800 flex items-center gap-2 pb-2 border-b border-slate-100">
+                                <span class="w-7 h-7 rounded-lg ${unit.badgeBg} flex items-center justify-center text-sm">
+                                    <i class="fa-solid ${sec.icon}"></i>
+                                </span>
+                                <span>${sec.heading}</span>
+                            </h3>
+                            <ul class="space-y-2.5 text-sm sm:text-base text-slate-700 leading-relaxed">
+                                ${sec.points.map((pt, ptIdx) => `
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="text-indigo-500 font-black mt-1 select-none">•</span>
+                                        <div class="break-keep flex-1">${formatContentText(pt, unit.id, secIdx, ptIdx)}</div>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                    `;
+
+                    // 시각적 비교 표가 있는 경우 추가 렌더링
+                    if (sec.visualTable) {
+                        html += `
+                            <div class="mt-3 bg-slate-50/90 rounded-xl p-3.5 border border-slate-200/80">
+                                <p class="text-xs sm:text-sm font-bold text-slate-700 mb-2">${sec.visualTable.title}</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-${sec.visualTable.cells.length > 2 ? '5' : '2'} gap-2">
+                                    ${sec.visualTable.cells.map((cellText, cIdx) => `
+                                        <div class="bg-white p-2.5 rounded-lg border border-slate-200 text-xs text-slate-600 leading-snug">
+                                            ${sec.visualTable.headers && sec.visualTable.cells.length > 2
+                                                ? `<strong class="block text-indigo-700 mb-1">${sec.visualTable.headers[cIdx]}</strong>`
+                                                : ''}
+                                            <span>${cellText}</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `;
+                    }
+
+                    html += `</section>`;
+                });
+                html += `</div>`;
+
+                // 3) 단원 하단 미니 OX 확인 문제 (즉석 개념 점검)
+                html += `
+                    <div class="mt-6 rounded-2xl bg-amber-50/70 border-2 border-amber-200/80 p-4 sm:p-5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-jua text-lg sm:text-xl text-amber-900 flex items-center gap-2">
+                                <i class="fa-solid fa-spell-check text-amber-600"></i>
+                                <span>스스로 확인하는 미니 OX 퀴즈</span>
+                            </h4>
+                            <span class="text-xs font-bold text-amber-700">맞으면 O, 틀리면 X를 눌러보세요!</span>
+                        </div>
+                        <div class="space-y-2.5">
+                            ${unit.oxChecks.map((ox, oxIdx) => {
+                                const checkKey = `${unit.id}-ox-${oxIdx}`;
+                                const userResult = oxSolvedState[checkKey]; // undefined | 'correct' | 'wrong'
+                                return `
+                                    <div class="bg-white rounded-xl p-3.5 border border-amber-200/70 flex flex-col gap-2">
+                                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                            <p class="text-sm sm:text-base font-bold text-slate-800 break-keep">
+                                                <span class="text-amber-600 mr-1">Q${oxIdx + 1}.</span> ${ox.q}
+                                            </p>
+                                            <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                                                <button type="button" onclick="checkMiniOX('${unit.id}', ${oxIdx}, true)"
+                                                    class="w-11 h-9 rounded-lg font-jua text-lg border-2 transition-all ${
+                                                        userResult && ox.a === true
+                                                            ? 'bg-emerald-500 border-emerald-600 text-white shadow-sm'
+                                                            : 'bg-blue-50 hover:bg-blue-100 border-blue-200 text-blue-600'
+                                                    }">O</button>
+                                                <button type="button" onclick="checkMiniOX('${unit.id}', ${oxIdx}, false)"
+                                                    class="w-11 h-9 rounded-lg font-jua text-lg border-2 transition-all ${
+                                                        userResult && ox.a === false
+                                                            ? 'bg-emerald-500 border-emerald-600 text-white shadow-sm'
+                                                            : 'bg-rose-50 hover:bg-rose-100 border-rose-200 text-rose-600'
+                                                    }">X</button>
+                                            </div>
+                                        </div>
+                                        ${userResult ? `
+                                            <div class="text-xs sm:text-sm px-3 py-2 rounded-lg font-medium ${
+                                                userResult === 'correct'
+                                                    ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                                                    : 'bg-rose-50 text-rose-800 border border-rose-200'
+                                            }">
+                                                <strong>${userResult === 'correct' ? '⭕ 정답이에요!' : '❌ 다시 생각해 보세요!'}</strong>
+                                                (정답: ${ox.a ? 'O' : 'X'}) — ${ox.exp}
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+
+                unitWrapper.innerHTML = html;
+                container.appendChild(unitWrapper);
+            });
+        }
+
+        function checkMiniOX(unitId, oxIdx, selectedBool) {
+            const unit = WORKSHEET_UNITS.find(u => u.id === unitId);
+            const ox = unit.oxChecks[oxIdx];
+            const checkKey = `${unitId}-ox-${oxIdx}`;
+
+            if (selectedBool === ox.a) {
+                playSound('correct');
+                oxSolvedState[checkKey] = 'correct';
+            } else {
+                playSound('wrong');
+                oxSolvedState[checkKey] = 'wrong';
+            }
+            renderWorksheets();
+        }
+
+        function toggleUnitComplete(unitId) {
+            if (completedUnits.has(unitId)) {
+                completedUnits.delete(unitId);
+                playSound('pop');
+                showToast('학습 완료 표시를 해제했습니다.');
+            } else {
+                completedUnits.add(unitId);
+                playSound('stamp');
+                showToast('참 잘했어요! 학습 완료 스탬프를 찍었습니다 🌟');
+            }
+
+            try {
+                localStorage.setItem('sci4_2_stamps', JSON.stringify(Array.from(completedUnits)));
+            } catch (e) {
+                console.warn('Storage save error:', e);
+            }
+
+            updateStampCounter();
+            renderWorksheets();
+        }
+    </script>
+</body>
+</html>
